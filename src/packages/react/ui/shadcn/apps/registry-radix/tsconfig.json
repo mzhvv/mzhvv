@@ -4,7 +4,9 @@
     "noEmit": true,
     "incremental": true,
     "paths": {
-      "@workspace/shadcn-ui-registry-radix/*": ["./src/*"]
+      "src/*": ["./src/*"],
+      "@workspace/shadcn-ui-registry-radix/*": ["./src/*"],
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "eslint.config.js"]

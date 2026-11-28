@@ -2,7 +2,9 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@workspace/shadcn-ui-radix/*": ["./src/*"]
+      "src/*": ["./src/*"],
+      "@workspace/shadcn-ui-radix/*": ["./src/*"],
+      "@/*": ["./*"]
     }
   },
   "include": ["src", "eslint.config.js"]
