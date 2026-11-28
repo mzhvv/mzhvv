@@ -2,5 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mzhvv",
   "homepage": "https://github.com/mzhvv/mzhvv",
-  "include": ["src/packages/react/ui/shadcn/apps/registry-radix/registry.json"]
+  "include": [
+    "src/packages/react/ui/shadcn/apps/base/registry.json",
+    "src/packages/react/ui/shadcn/apps/radix/registry.json"
+  ]
 }

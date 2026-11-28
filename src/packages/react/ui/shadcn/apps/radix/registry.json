@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mzhvv",
+  "homepage": "https://github.com/mzhvv/mzhvv",
+  "items": [
+    {
+      "name": "test-block",
+      "type": "registry:block",
+      "title": "Test Block",
+      "description": "Тестовый блок реестра mzhvv.",
+      "dependencies": ["cn"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/blocks/test-block/index.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}
