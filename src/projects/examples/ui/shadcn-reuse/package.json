@@ -1,5 +1,5 @@
 {
-  "name": "example-shadcn-ui-registry",
+  "name": "example-shadcn-ui-reuse",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -14,7 +14,6 @@
     "node": ">=20.19"
   },
   "dependencies": {
-    "button": "^1.1.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.77.0",
