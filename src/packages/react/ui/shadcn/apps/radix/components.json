@@ -11,11 +11,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "ui": "src/components",
-    "components": "src/blocks",
-    "hooks": "src/hooks",
-    "lib": "src/lib",
-    "utils": "src/lib/utils"
+    "ui": "@/components",
+    "components": "@/blocks",
+    "hooks": "@/hooks",
+    "lib": "@/lib",
+    "utils": "@/lib/utils"
   },
   "rtl": false,
   "menuColor": "default",
