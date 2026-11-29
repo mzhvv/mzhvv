@@ -8,7 +8,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@/components/ui': path.resolve(import.meta.dirname, '../../../packages/react/ui/shadcn/apps/radix/src/components'),
+      '@/components/ui': path.resolve(
+        import.meta.dirname,
+        '../../../packages/react/ui/shadcn/apps/radix/src/components',
+      ),
       '@app': path.resolve(import.meta.dirname, './src/app'),
       '@entities': path.resolve(import.meta.dirname, './src/entities'),
       '@features': path.resolve(import.meta.dirname, './src/features'),

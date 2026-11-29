@@ -173,7 +173,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  src/projects/examples/ui/shadcn-reuse:
+  src/projects/examples/ui/shadcn-registry:
     dependencies:
       class-variance-authority:
         specifier: ^0.7.1
