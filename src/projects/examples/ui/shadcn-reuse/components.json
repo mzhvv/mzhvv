@@ -14,10 +14,10 @@
   "rtl": false,
   "aliases": {
     "components": "@shared/ui/blocks",
-    "ui": "@shared/ui//components",
+    "ui": "@shared/ui/components",
     "hooks": "@shared/ui//hooks",
-    "utils": "@shared/ui/lib/utils",
-    "lib": "@shared/ui//lib"
+    "lib": "@shared/ui/lib",
+    "utils": "@shared/ui/lib/utils"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import { cn } from '@shared/ui/lib/utils';
 import './index.css';
 
 const inter = Inter({

@@ -13,9 +13,9 @@
   "aliases": {
     "ui": "src/components",
     "components": "src/blocks",
-    "utils": "src/lib/utils",
+    "hooks": "src/hooks",
     "lib": "src/lib",
-    "hooks": "src/hooks"
+    "utils": "src/lib/utils"
   },
   "rtl": false,
   "menuColor": "default",

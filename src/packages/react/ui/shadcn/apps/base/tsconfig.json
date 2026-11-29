@@ -2,9 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@workspace/shadcn-ui-base/*": ["./src/*"],
-      "@/*": ["./src/*"],
-      "src/*": ["./src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "eslint.config.js"]

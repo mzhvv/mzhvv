@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { Button } from 'src/components/button';
+import { Button } from '@/components/button';
 
 export function TestBlock({ text, className }: { text?: string; className?: string }) {
   return (
