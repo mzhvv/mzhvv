@@ -16,6 +16,7 @@ export default defineConfig({
       '@shared': path.resolve(import.meta.dirname, './src/shared'),
       '@widgets': path.resolve(import.meta.dirname, './src/widgets'),
       '@': path.resolve(import.meta.dirname, './src'),
+      src: path.resolve(import.meta.dirname, '../../../packages/react/ui/shadcn/apps/radix/src'),
     },
   },
 });

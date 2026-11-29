@@ -32,7 +32,8 @@
       "@pages/*": ["./src/pages/app/*"],
       "@shared/*": ["./src/shared/*"],
       "@widgets/*": ["./src/widgets/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "src/*": ["../../../packages/react/ui/shadcn/apps/radix/src/*"]
     }
   },
   "include": ["src"]

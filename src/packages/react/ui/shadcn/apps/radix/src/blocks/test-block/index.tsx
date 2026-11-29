@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { Button } from '@workspace/shadcn-ui-radix/components/button';
+import { Button } from 'src/components/button';
 
 export function TestBlock({ text, className }: { text?: string; className?: string }) {
   return (
