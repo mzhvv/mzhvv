@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
+      "@workspace/shadcn-ui-base": ["./src/*"],
       "@/*": ["./src/*"]
     }
   },

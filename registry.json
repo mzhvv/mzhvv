@@ -4,6 +4,6 @@
   "homepage": "https://github.com/mzhvv/mzhvv",
   "include": [
     "src/packages/react/ui/shadcn/apps/base/registry.json",
-    "src/packages/react/ui/shadcn/apps/radix/registry.json"
+    "src/packages/react/ui/shadcn/apps/radix-registry/registry.json"
   ]
 }

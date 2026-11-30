@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "shadcn build --output public",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "build": "node scripts/sync-registry.mjs && shadcn build --cwd ../radix-registry --output public",
+    "lint": "eslint . ../radix-registry",
+    "typecheck": "tsc --noEmit && tsc -p ../radix-registry",
     "check": "pnpm lint && pnpm typecheck"
   },
   "dependencies": {
