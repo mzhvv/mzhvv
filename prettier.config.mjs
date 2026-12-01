@@ -4,7 +4,7 @@ import {
   prettierConfig,
   prettierPluginSortImportsName,
   prettierPluginSortImportsOptions,
-} from '@workspace/prettier';
+} from '@workspace/prettier-config';
 
 /** @type {import("prettier").Config} */
 const config = {

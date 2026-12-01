@@ -6,7 +6,7 @@ import {
   prettierPluginSortImportsOptions,
   prettierPluginTailwindName,
   prettierPluginTailwindOptions as prettierPluginTailwindOptionsDefault,
-} from '@workspace/prettier';
+} from '@workspace/prettier-config';
 
 /** @type {import("prettier-plugin-tailwindcss").PluginOptions} */
 const prettierPluginTailwindOptions = {

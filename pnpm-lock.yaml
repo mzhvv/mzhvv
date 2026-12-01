@@ -192,7 +192,7 @@ importers:
       '@ianvs/prettier-plugin-sort-imports':
         specifier: ^4.7.0
         version: 4.7.1(prettier@3.10.1)(supports-color@7.2.0)
-      '@workspace/prettier':
+      '@workspace/prettier-config':
         specifier: workspace:*
         version: link:src/packages/prettier-config
       prettier:
@@ -319,7 +319,7 @@ importers:
       '@workspace/eslint-config-pkg-10':
         specifier: workspace:*
         version: link:../eslint-config/pkg/10
-      '@workspace/prettier':
+      '@workspace/prettier-config':
         specifier: workspace:*
         version: link:../prettier-config
       '@workspace/typescript-config-pkg-5':
@@ -484,7 +484,7 @@ importers:
       '@workspace/eslint-config-next-9':
         specifier: workspace:*
         version: link:../../../../packages/eslint-config/next/9
-      '@workspace/prettier':
+      '@workspace/prettier-config':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
       '@workspace/typescript-config-next-5':
@@ -554,7 +554,7 @@ importers:
       '@workspace/eslint-config-vite-9':
         specifier: workspace:*
         version: link:../../../../packages/eslint-config/vite/9
-      '@workspace/prettier':
+      '@workspace/prettier-config':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
       '@workspace/typescript-config-vite-5':
@@ -624,7 +624,7 @@ importers:
       '@workspace/eslint-config-vite-10':
         specifier: workspace:*
         version: link:../../../../packages/eslint-config/vite/10
-      '@workspace/prettier':
+      '@workspace/prettier-config':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
       '@workspace/typescript-config-vite-5':
