@@ -2,3 +2,10 @@
 
 /* Сканируем только тот реестр, который использует это приложение. */
 @source '../../../../../packages/react/ui/shadcn/apps/base/src/**/*.{ts,tsx}';
+
+/* next/font объявляет свои переменные на <html>; маппим их на токены Tailwind.
+   @theme inline со ссылкой на ДРУГУЮ переменную — без самоссылок. */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
