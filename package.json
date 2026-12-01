@@ -12,6 +12,16 @@
     "check": "turbo check"
   },
   "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwindcss": "4.3.5"
+    }
+  },
   "devDependencies": {
     "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
     "@workspace/prettier": "workspace:*",

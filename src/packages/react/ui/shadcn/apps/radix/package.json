@@ -13,7 +13,6 @@
     "cn": "^0.5.2",
     "lucide-react": "^1.77.0",
     "radix-ui": "^1.8.1",
-    "shadcn": "^4.23.0",
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
@@ -23,7 +22,8 @@
     "eslint": "^10.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "4.3.3",
+    "shadcn": "^4.23.0",
+    "tailwindcss": "4.3.5",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
@@ -34,17 +34,13 @@
     "src"
   ],
   "exports": {
-    "./blocks/*": {
-      "types": "./src/blocks/*.tsx",
-      "default": "./src/blocks/*.tsx"
+    "./blocks/test-block": {
+      "types": "./src/blocks/test-block/index.tsx",
+      "default": "./src/blocks/test-block/index.tsx"
     },
     "./components/*": {
       "types": "./src/components/*.tsx",
       "default": "./src/components/*.tsx"
-    },
-    "./hooks/*": {
-      "types": "./src/hooks/*.ts",
-      "default": "./src/hooks/*.ts"
     },
     "./lib/*": {
       "types": "./src/lib/*.ts",

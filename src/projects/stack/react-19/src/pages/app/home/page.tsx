@@ -1,4 +1,4 @@
-import { TestBlock } from '@workspace/shadcn-ui-radix/blocks/test-block/index';
+import { TestBlock } from '@workspace/shadcn-ui-radix/blocks/test-block';
 
 export default function HomePage() {
   return (
