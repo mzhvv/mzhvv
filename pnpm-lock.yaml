@@ -397,14 +397,14 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  src/projects/stack/next-16:
+  src/projects/stack/next/16:
     dependencies:
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn
+        version: link:../../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-base':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn/apps/base
+        version: link:../../../../packages/ui/react/shadcn/apps/base
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -432,7 +432,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       '@workspace/prettier':
         specifier: workspace:*
-        version: link:../../../packages/prettier
+        version: link:../../../../packages/prettier
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -452,7 +452,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  src/projects/stack/react-18:
+  src/projects/stack/react/18:
     dependencies:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
@@ -465,10 +465,10 @@ importers:
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn
+        version: link:../../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-radix':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn/apps/radix
+        version: link:../../../../packages/ui/react/shadcn/apps/radix
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -499,10 +499,10 @@ importers:
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/eslint-9-config':
         specifier: workspace:*
-        version: link:../../../packages/eslint-config/9
+        version: link:../../../../packages/eslint-config/9
       '@workspace/prettier':
         specifier: workspace:*
-        version: link:../../../packages/prettier
+        version: link:../../../../packages/prettier
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -519,7 +519,7 @@ importers:
         specifier: ^8.3.6
         version: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)
 
-  src/projects/stack/react-19:
+  src/projects/stack/react/19:
     dependencies:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
@@ -532,10 +532,10 @@ importers:
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn
+        version: link:../../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-radix':
         specifier: workspace:*
-        version: link:../../../packages/ui/react/shadcn/apps/radix
+        version: link:../../../../packages/ui/react/shadcn/apps/radix
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -566,10 +566,10 @@ importers:
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/eslint-10-config':
         specifier: workspace:*
-        version: link:../../../packages/eslint-config/10
+        version: link:../../../../packages/eslint-config/10
       '@workspace/prettier':
         specifier: workspace:*
-        version: link:../../../packages/prettier
+        version: link:../../../../packages/prettier
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
