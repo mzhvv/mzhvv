@@ -206,6 +206,13 @@ importers:
         version: 2.11.13
 
   src/packages/eslint-config/next/9:
+    dependencies:
+      eslint-config-next:
+        specifier: 16.4.6
+        version: 16.4.6(@typescript-eslint/parser@8.73.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+      typescript:
+        specifier: '>=5.0.0'
+        version: 5.9.3
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.5
@@ -213,42 +220,37 @@ importers:
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
-      eslint-config-next:
-        specifier: 16.4.6
-        version: 16.4.6(@typescript-eslint/parser@8.73.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       globals:
         specifier: ^17.13.0
         version: 17.14.0
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
 
   src/packages/eslint-config/pkg/10:
-    devDependencies:
+    dependencies:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))
-      eslint:
-        specifier: ^10.14.0
-        version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-plugin-react-hooks:
         specifier: ^7.1.1
         version: 7.1.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       globals:
         specifier: ^17.13.0
         version: 17.14.0
+      typescript:
+        specifier: '>=5.0.0'
+        version: 5.9.3
       typescript-eslint:
         specifier: ^8.72.1
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
-
-  src/packages/eslint-config/vite/10:
     devDependencies:
-      '@eslint/js':
-        specifier: ^10.0.1
-        version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
+
+  src/packages/eslint-config/vite/10:
+    dependencies:
+      '@eslint/js':
+        specifier: ^10.0.1
+        version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-react-hooks:
         specifier: ^7.1.1
         version: 7.1.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -258,18 +260,22 @@ importers:
       globals:
         specifier: ^17.13.0
         version: 17.14.0
+      typescript:
+        specifier: '>=5.0.0'
+        version: 5.9.3
       typescript-eslint:
         specifier: ^8.72.1
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+    devDependencies:
+      eslint:
+        specifier: ^10.14.0
+        version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
 
   src/packages/eslint-config/vite/9:
-    devDependencies:
+    dependencies:
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
-      eslint:
-        specifier: ^9.39.5
-        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
       eslint-plugin-react-hooks:
         specifier: ^7.1.1
         version: 7.1.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -279,9 +285,16 @@ importers:
       globals:
         specifier: ^17.13.0
         version: 17.14.0
+      typescript:
+        specifier: '>=5.0.0'
+        version: 5.9.3
       typescript-eslint:
         specifier: ^8.72.1
         version: 8.73.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+    devDependencies:
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
 
   src/packages/prettier-config:
     devDependencies:

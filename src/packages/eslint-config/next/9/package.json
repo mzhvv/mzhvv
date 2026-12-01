@@ -9,9 +9,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.6",
-    "globals": "^17.13.0",
-    "typescript": "^5.9.3"
+    "globals": "^17.13.0"
   },
   "files": [
     "src"
@@ -21,5 +19,12 @@
       "types": "./src/index.d.ts",
       "default": "./src/index.mjs"
     }
+  },
+  "dependencies": {
+    "eslint-config-next": "16.4.6"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript": ">=5.0.0"
   }
 }
