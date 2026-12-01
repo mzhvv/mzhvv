@@ -7,7 +7,7 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
 
-    /* Типы только проверяются: сборкой реестра занимается shadcn CLI, эмита нет */
+    /* Типы только проверяются: сборкой занимается бандлер/CLI, эмита нет */
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

@@ -1,5 +1,6 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@workspace/typescript-config-pkg-5/tsconfig.base.json",
   "compilerOptions": {
     "paths": {
       "@workspace/shadcn-ui-base": ["./src/*"],

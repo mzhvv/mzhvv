@@ -322,6 +322,9 @@ importers:
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../prettier-config
+      '@workspace/typescript-config-pkg-5':
+        specifier: workspace:*
+        version: link:../typescript-config/pkg/5
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -365,6 +368,9 @@ importers:
       '@workspace/eslint-config-pkg-10':
         specifier: workspace:*
         version: link:../../../eslint-config/pkg/10
+      '@workspace/typescript-config-pkg-5':
+        specifier: workspace:*
+        version: link:../../../typescript-config/pkg/5
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -414,6 +420,9 @@ importers:
       '@workspace/eslint-config-pkg-10':
         specifier: workspace:*
         version: link:../../../eslint-config/pkg/10
+      '@workspace/typescript-config-pkg-5':
+        specifier: workspace:*
+        version: link:../../../typescript-config/pkg/5
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -432,6 +441,12 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+
+  src/packages/typescript-config/next/5: {}
+
+  src/packages/typescript-config/pkg/5: {}
+
+  src/packages/typescript-config/vite/5: {}
 
   src/projects/stack/next/16:
     dependencies:
@@ -472,6 +487,9 @@ importers:
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
+      '@workspace/typescript-config-next-5':
+        specifier: workspace:*
+        version: link:../../../../packages/typescript-config/next/5
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -539,6 +557,9 @@ importers:
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
+      '@workspace/typescript-config-vite-5':
+        specifier: workspace:*
+        version: link:../../../../packages/typescript-config/vite/5
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -606,6 +627,9 @@ importers:
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier-config
+      '@workspace/typescript-config-vite-5':
+        specifier: workspace:*
+        version: link:../../../../packages/typescript-config/vite/5
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)

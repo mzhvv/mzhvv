@@ -28,6 +28,7 @@
     "@types/react-dom": "^19",
     "@workspace/eslint-config-next-9": "workspace:*",
     "@workspace/prettier": "workspace:*",
+    "@workspace/typescript-config-next-5": "workspace:*",
     "eslint": "^9",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",

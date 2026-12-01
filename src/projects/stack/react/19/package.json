@@ -33,6 +33,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "@workspace/eslint-config-vite-10": "workspace:*",
     "@workspace/prettier": "workspace:*",
+    "@workspace/typescript-config-vite-5": "workspace:*",
     "eslint": "^10.14.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
