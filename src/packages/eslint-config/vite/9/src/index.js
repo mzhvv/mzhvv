@@ -7,47 +7,12 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-const COMMON_IGNORES = ['**/.turbo/**', '**/public/**', '**/dist/**', '**/node_modules/**'];
-
 /**
- * Базовый конфиг для пакетов реестра shadcn и вообще для React-компонентов.
- * Без `react-refresh`: файлы реестра экспортируют не только компоненты.
- */
-export default defineConfig([
-  globalIgnores(COMMON_IGNORES, 'workspace/ignores'),
-
-  {
-    // ESLint/Prettier-конфиги исполняются в Node, а не в браузере
-    name: 'workspace/config-files',
-    files: ['**/*.{js,mjs,cjs}'],
-    extends: [js.configs.recommended],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: globals.node,
-    },
-  },
-
-  {
-    // Исходники: React-компоненты и хуки для браузера
-    name: 'workspace/components',
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommended,
-      reactHooks.configs.flat.recommended,
-    ],
-    languageOptions: {
-      globals: globals.browser,
-    },
-    linterOptions: {
-      reportUnusedDisableDirectives: 'error',
-    },
-  },
-]);
-
-/**
- * Конфиг для Vite-приложения: базовые правила + `react-refresh` (Fast Refresh).
+ * Конфиг для Vite-приложений (`src/projects/stack/react/*`).
+ *
+ * В отличие от `lib`-ветки включает `react-refresh` (Fast Refresh) — приложению он нужен,
+ * библиотеке компонентов мешает. Игноры по умолчанию — `dist`.
+ *
  * @param {{ ignores?: string[] }} [options]
  */
 export function createAppConfig({ ignores = ['**/dist/**'] } = {}) {
@@ -83,3 +48,5 @@ export function createAppConfig({ ignores = ['**/dist/**'] } = {}) {
     },
   ]);
 }
+
+export default createAppConfig();

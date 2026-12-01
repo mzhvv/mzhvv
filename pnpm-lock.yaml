@@ -205,7 +205,43 @@ importers:
         specifier: ^2.11.13
         version: 2.11.13
 
-  src/packages/eslint-config/10:
+  src/packages/eslint-config/lib/10:
+    devDependencies:
+      '@eslint/js':
+        specifier: ^10.0.1
+        version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint:
+        specifier: ^10.14.0
+        version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-plugin-react-hooks:
+        specifier: ^7.1.1
+        version: 7.1.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      globals:
+        specifier: ^17.13.0
+        version: 17.14.0
+      typescript-eslint:
+        specifier: ^8.72.1
+        version: 8.73.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+
+  src/packages/eslint-config/next/9:
+    devDependencies:
+      '@eslint/js':
+        specifier: ^9.39.5
+        version: 9.39.5
+      eslint:
+        specifier: ^9.39.5
+        version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-config-next:
+        specifier: 16.4.6
+        version: 16.4.6(@typescript-eslint/parser@8.73.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+      globals:
+        specifier: ^17.13.0
+        version: 17.14.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  src/packages/eslint-config/vite/10:
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -226,7 +262,7 @@ importers:
         specifier: ^8.72.1
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
 
-  src/packages/eslint-config/9:
+  src/packages/eslint-config/vite/9:
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.5
@@ -280,9 +316,9 @@ importers:
       '@ianvs/prettier-plugin-sort-imports':
         specifier: ^4.7.0
         version: 4.7.1(prettier@3.10.1)(supports-color@7.2.0)
-      '@workspace/eslint-10-config':
+      '@workspace/eslint-config-lib-10':
         specifier: workspace:*
-        version: link:../../../eslint-config/10
+        version: link:../../../eslint-config/lib/10
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../prettier
@@ -326,9 +362,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-10-config':
+      '@workspace/eslint-config-lib-10':
         specifier: workspace:*
-        version: link:../../../../../eslint-config/10
+        version: link:../../../../../eslint-config/lib/10
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -375,9 +411,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@workspace/eslint-10-config':
+      '@workspace/eslint-config-lib-10':
         specifier: workspace:*
-        version: link:../../../../../eslint-config/10
+        version: link:../../../../../eslint-config/lib/10
       eslint:
         specifier: ^10.14.0
         version: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -430,15 +466,15 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.0)
+      '@workspace/eslint-config-next-9':
+        specifier: workspace:*
+        version: link:../../../../packages/eslint-config/next/9
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
-      eslint-config-next:
-        specifier: 16.4.6
-        version: 16.4.6(@typescript-eslint/parser@8.73.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -497,9 +533,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
-      '@workspace/eslint-9-config':
+      '@workspace/eslint-config-vite-9':
         specifier: workspace:*
-        version: link:../../../../packages/eslint-config/9
+        version: link:../../../../packages/eslint-config/vite/9
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier
@@ -564,9 +600,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.3.0(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
-      '@workspace/eslint-10-config':
+      '@workspace/eslint-config-vite-10':
         specifier: workspace:*
-        version: link:../../../../packages/eslint-config/10
+        version: link:../../../../packages/eslint-config/vite/10
       '@workspace/prettier':
         specifier: workspace:*
         version: link:../../../../packages/prettier

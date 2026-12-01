@@ -1,3 +1,3 @@
-import { createAppConfig } from '@workspace/eslint-10-config';
+import { createAppConfig } from '@workspace/eslint-config-vite-10';
 
 export default createAppConfig();

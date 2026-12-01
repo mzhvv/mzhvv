@@ -1,1 +1,3 @@
-export { default } from './src/index.js';
+import { createAppConfig } from './src/index.js';
+
+export default createAppConfig();

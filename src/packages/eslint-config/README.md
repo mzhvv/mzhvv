@@ -1,39 +1,52 @@
-# @workspace/eslint-*-config
+# eslint-config
 
-Общие flat-конфиги ESLint для монорепозитория, разделённые по мажору ESLint:
+Общие flat-конфиги ESLint для монорепозитория. Схема каталогов и имён —
+`eslint-config-<target>-<мажор ESLint>`:
 
-| Каталог                    | Пакет                         | Кому                                                                  |
-| -------------------------- | ----------------------------- | --------------------------------------------------------------------- |
-| [`9/`](./9/package.json)   | `@workspace/eslint-9-config`  | стекам на старом тулчейне (`react-18`); тот же мажор, что у `next-16` |
-| [`10/`](./10/package.json) | `@workspace/eslint-10-config` | современным стекам (`react-19`) и пакетам реестра shadcn              |
+| Каталог                              | Пакет                              | Кому                                                  |
+| ------------------------------------ | ---------------------------------- | ----------------------------------------------------- |
+| [`vite/9/`](./vite/9/package.json)   | `@workspace/eslint-config-vite-9`  | Vite-приложение на ESLint 9 — `react/18`              |
+| [`vite/10/`](./vite/10/package.json) | `@workspace/eslint-config-vite-10` | Vite-приложение на ESLint 10 — `react/19`             |
+| [`next/9/`](./next/9/package.json)   | `@workspace/eslint-config-next-9`  | App Router-приложение — `next/16`                     |
+| [`lib/10/`](./lib/10/package.json)   | `@workspace/eslint-config-lib-10`  | библиотеки/реестры компонентов — `src/packages/ui/**` |
 
-## Зачем два пакета, а не один
+## Чем ветки отличаются
+
+- **`vite`** — React-приложение: правила хуков + `react-refresh` (Fast Refresh), игнор `dist`.
+  Экспортирует `createAppConfig({ ignores })`, а дефолт — уже собранный конфиг.
+- **`lib`** — библиотека/реестр компонентов: те же правила, но **без** `react-refresh` — файлы
+  вроде `button.tsx` экспортируют не только компоненты (`Button` + `buttonVariants`), и
+  `only-export-components` на них валится. Игноры — служебные каталоги пакета.
+- **`next`** — правила приходят из `eslint-config-next` (TS, React, a11y, import-порядок).
+  Накладывать общий конфиг сверху смысла нет: дубли правил и конфликт парсеров.
 
 Мажор ESLint нельзя задать диапазоном в одном пакете: `@eslint/js`, `eslint` и плагины должны
-совпадать по мажору с раннером в потребляющем пакете. Отсюда — две версии одного конфига.
-
-Правило `react-refresh` из Vite-шаблона живёт **только** в `createAppConfig()`: файлы реестра
-shadcn экспортируют не только компоненты (`Button` + `buttonVariants`), и это правило на них
-валится.
+совпадать по мажору с раннером в потребляющем пакете. Отсюда `-9` и `-10` в именах.
 
 ## Использование
 
-Пакет реестра (только компоненты, без `react-refresh`):
+Библиотека/реестр:
 
 ```js
 // eslint.config.js
-export { default } from '@workspace/eslint-10-config';
+export { default } from '@workspace/eslint-config-lib-10';
 ```
 
-Vite-приложение (с `react-refresh`):
+Vite-приложение:
 
 ```js
 // eslint.config.js
-import { createAppConfig } from '@workspace/eslint-10-config';
+import { createAppConfig } from '@workspace/eslint-config-vite-10';
 
 export default createAppConfig();
 ```
 
-`next-16` эти пакеты не использует: у него собственный `eslint-config-next`, который уже включает
-TS, React, a11y и import-правила; наложение нашего конфига дало бы дубли и конфликты парсеров.
-ESLint там при этом тот же — 9.x.
+Next-приложение:
+
+```js
+// eslint.config.mjs
+export { default } from '@workspace/eslint-config-next-9';
+```
+
+Общий стиль для потребителей: у приложения/пакета остаётся только ре-экспорт, а зависимости на
+плагины и `eslint-config-next` живут здесь.

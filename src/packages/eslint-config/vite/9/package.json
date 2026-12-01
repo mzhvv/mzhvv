@@ -1,5 +1,5 @@
 {
-  "name": "@workspace/eslint-9-config",
+  "name": "@workspace/eslint-config-vite-9",
   "version": "0.1.0",
   "private": true,
   "type": "module",
