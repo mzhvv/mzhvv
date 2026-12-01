@@ -1,1 +1,1 @@
-export { default } from '../../eslint.config.js';
+export { default } from '@workspace/eslint-10-config';

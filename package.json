@@ -9,7 +9,8 @@
     "format": "prettier --write .",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
-    "check": "turbo check"
+    "boundaries": "turbo boundaries",
+    "check": "turbo check && turbo boundaries"
   },
   "packageManager": "pnpm@12.25.1",
   "engines": {
