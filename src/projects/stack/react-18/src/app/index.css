@@ -1,0 +1,9 @@
+@import '@workspace/shadcn-ui/globals.css';
+
+/* Сканируем только тот реестр, который использует это приложение (см. resolve.alias в vite.config.ts). */
+@source '../../../../../packages/react/ui/shadcn/apps/radix/src/**/*.{ts,tsx}';
+
+:root {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}

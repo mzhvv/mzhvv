@@ -2,11 +2,10 @@ packages:
   - 'src/projects/*/**'
   - 'src/packages/*/**'
 
-# Единые версии на весь воркспейс + точечные патчи безопасности.
-# В pnpm 12 настройки читаются только отсюда (поле "pnpm" в package.json больше не работает).
+# Точечные патчи безопасности. Версии react/react-dom намеренно НЕ переопределяются:
+# в воркспейсе живут приложения и на React 18, и на React 19 (см. src/projects/stack/react-18).
+# pnpm 12 читает эти настройки только отсюда (поле "pnpm" в package.json больше не работает).
 overrides:
-  react: 19.3.1
-  react-dom: 19.3.1
   tailwindcss: 4.3.5
   cross-spawn: ^7.1.0
   minimatch: ^11.0.1

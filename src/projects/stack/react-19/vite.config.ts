@@ -6,7 +6,13 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Порты зафиксированы, чтобы два Vite-приложения не «переезжали» друг на друга.
+  server: { port: 5173 },
+  preview: { port: 4173 },
   resolve: {
+    // Общие пакеты (@workspace/shadcn-ui*) держат собственный react в devDependencies —
+    // dedupe гарантирует единственную копию React в бандле (см. react-18, где версии разные).
+    dedupe: ['react', 'react-dom'],
     alias: {
       '@app': path.resolve(import.meta.dirname, './src/app'),
       '@entities': path.resolve(import.meta.dirname, './src/entities'),
