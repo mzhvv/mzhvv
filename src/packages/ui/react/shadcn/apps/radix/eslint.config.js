@@ -1,1 +1,1 @@
-export { default } from '@workspace/eslint-config-lib-10';
+export { default } from '@workspace/eslint-config-pkg-10';

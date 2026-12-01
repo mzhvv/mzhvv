@@ -3,20 +3,21 @@
 Общие flat-конфиги ESLint для монорепозитория. Схема каталогов и имён —
 `eslint-config-<target>-<мажор ESLint>`:
 
-| Каталог                              | Пакет                              | Кому                                                  |
-| ------------------------------------ | ---------------------------------- | ----------------------------------------------------- |
-| [`vite/9/`](./vite/9/package.json)   | `@workspace/eslint-config-vite-9`  | Vite-приложение на ESLint 9 — `react/18`              |
-| [`vite/10/`](./vite/10/package.json) | `@workspace/eslint-config-vite-10` | Vite-приложение на ESLint 10 — `react/19`             |
-| [`next/9/`](./next/9/package.json)   | `@workspace/eslint-config-next-9`  | App Router-приложение — `next/16`                     |
-| [`lib/10/`](./lib/10/package.json)   | `@workspace/eslint-config-lib-10`  | библиотеки/реестры компонентов — `src/packages/ui/**` |
+| Каталог                              | Пакет                              | Кому                                      |
+| ------------------------------------ | ---------------------------------- | ----------------------------------------- |
+| [`vite/9/`](./vite/9/package.json)   | `@workspace/eslint-config-vite-9`  | Vite-приложение на ESLint 9 — `react/18`  |
+| [`vite/10/`](./vite/10/package.json) | `@workspace/eslint-config-vite-10` | Vite-приложение на ESLint 10 — `react/19` |
+| [`next/9/`](./next/9/package.json)   | `@workspace/eslint-config-next-9`  | App Router-приложение — `next/16`         |
+| [`pkg/10/`](./pkg/10/package.json)   | `@workspace/eslint-config-pkg-10`  | пакеты `src/packages/**` (не приложения)  |
 
 ## Чем ветки отличаются
 
 - **`vite`** — React-приложение: правила хуков + `react-refresh` (Fast Refresh), игнор `dist`.
   Экспортирует `createAppConfig({ ignores })`, а дефолт — уже собранный конфиг.
-- **`lib`** — библиотека/реестр компонентов: те же правила, но **без** `react-refresh` — файлы
-  вроде `button.tsx` экспортируют не только компоненты (`Button` + `buttonVariants`), и
-  `only-export-components` на них валится. Игноры — служебные каталоги пакета.
+- **`pkg`** — пакеты монорепо (библиотеки компонентов, утилиты, конфиг-пакеты): те же правила,
+  но **без** `react-refresh` — файлы вроде `button.tsx` экспортируют не только компоненты
+  (`Button` + `buttonVariants`), и `only-export-components` на них валится. Игноры — служебные
+  каталоги пакета; JS-файлы линтуются с `globals.node`, TS/TSX — с `globals.browser`.
 - **`next`** — правила приходят из `eslint-config-next` (TS, React, a11y, import-порядок).
   Накладывать общий конфиг сверху смысла нет: дубли правил и конфликт парсеров.
 
@@ -25,11 +26,11 @@
 
 ## Использование
 
-Библиотека/реестр:
+Пакет монорепо:
 
 ```js
 // eslint.config.js
-export { default } from '@workspace/eslint-config-lib-10';
+export { default } from '@workspace/eslint-config-pkg-10';
 ```
 
 Vite-приложение:

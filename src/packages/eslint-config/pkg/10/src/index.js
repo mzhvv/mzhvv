@@ -7,7 +7,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 /**
- * Конфиг для библиотек/реестров React-компонентов (`src/packages/ui/**`).
+ * Конфиг для пакетов монорепозитория (`src/packages/**`) — всё, что не является приложением:
+ * библиотеки компонентов, утилиты, конфиг-пакеты.
  *
  * Отличия от `vite`-ветки: нет `react-refresh` — файлы компонентов штатно экспортируют
  * не только компоненты (`Button` + `buttonVariants`), и правило `only-export-components`
@@ -16,12 +17,12 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   globalIgnores(
     ['**/.turbo/**', '**/public/**', '**/dist/**', '**/node_modules/**'],
-    'lib/ignores',
+    'pkg/ignores',
   ),
 
   {
     // Конфиги инструментов исполняются в Node, а не в браузере
-    name: 'lib/config-files',
+    name: 'pkg/config-files',
     files: ['**/*.{js,mjs,cjs}'],
     extends: [js.configs.recommended],
     languageOptions: {
@@ -33,7 +34,7 @@ export default defineConfig([
 
   {
     // Исходники: React-компоненты и хуки для браузера
-    name: 'lib/components',
+    name: 'pkg/components',
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
