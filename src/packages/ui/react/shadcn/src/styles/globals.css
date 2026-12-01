@@ -4,6 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@source '../../apps';
+
 @theme inline {
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
