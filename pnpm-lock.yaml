@@ -259,7 +259,7 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.1)(supports-color@7.2.0))(prettier@3.10.1)
 
-  src/packages/react/ui/shadcn:
+  src/packages/ui/react/shadcn:
     dependencies:
       react:
         specifier: '>=18.0.0'
@@ -299,7 +299,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  src/packages/react/ui/shadcn/apps/base:
+  src/packages/ui/react/shadcn/apps/base:
     dependencies:
       '@base-ui/react':
         specifier: ^1.2.1
@@ -348,7 +348,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  src/packages/react/ui/shadcn/apps/radix:
+  src/packages/ui/react/shadcn/apps/radix:
     dependencies:
       class-variance-authority:
         specifier: ^0.7.1
@@ -401,10 +401,10 @@ importers:
     dependencies:
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn
+        version: link:../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-base':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn/apps/base
+        version: link:../../../packages/ui/react/shadcn/apps/base
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -465,10 +465,10 @@ importers:
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn
+        version: link:../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-radix':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn/apps/radix
+        version: link:../../../packages/ui/react/shadcn/apps/radix
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -532,10 +532,10 @@ importers:
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
       '@workspace/shadcn-ui':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn
+        version: link:../../../packages/ui/react/shadcn
       '@workspace/shadcn-ui-radix':
         specifier: workspace:*
-        version: link:../../../packages/react/ui/shadcn/apps/radix
+        version: link:../../../packages/ui/react/shadcn/apps/radix
       react:
         specifier: ^19.3.1
         version: 19.3.1

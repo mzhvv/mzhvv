@@ -6,9 +6,9 @@ import { defineConfig } from 'vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Порты зафиксированы, чтобы два Vite-приложения не «переезжали» друг на друга.
-  server: { port: 5174 },
-  preview: { port: 4174 },
+  // Порты зафиксированы: strictPort не даёт Vite молча уехать на соседний порт.
+  server: { port: 5174, strictPort: true },
+  preview: { port: 4174, strictPort: true },
   resolve: {
     // Общие пакеты (@workspace/shadcn-ui*) держат собственный react в devDependencies.
     // Без dedupe Vite собирает ВТОРУЮ копию React (19.x) в приложение на React 18.

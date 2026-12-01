@@ -1,7 +1,7 @@
 @import '@workspace/shadcn-ui/globals.css';
 
 /* Сканируем только тот реестр, который использует это приложение. */
-@source '../../../../../packages/react/ui/shadcn/apps/base/src/**/*.{ts,tsx}';
+@source '../../../../../packages/ui/react/shadcn/apps/base/src/**/*.{ts,tsx}';
 
 /* next/font объявляет свои переменные на <html>; маппим их на токены Tailwind.
    @theme inline со ссылкой на ДРУГУЮ переменную — без самоссылок. */
