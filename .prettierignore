@@ -22,3 +22,6 @@ pnpm-lock.yaml
 
 # Prisma Client is generated
 **/src/generated/
+
+# Generated OpenAPI document
+**/openapi.json

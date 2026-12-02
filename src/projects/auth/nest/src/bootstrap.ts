@@ -1,9 +1,10 @@
 import { Logger, ValidationPipe, VersioningType } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { DocumentBuilder, SwaggerModule, type OpenAPIObject } from '@nestjs/swagger';
 import helmet from 'helmet';
 
 import { requestIdMiddleware } from './common/middleware/request-id.middleware.js';
+import { ErrorResponseDto } from './common/dto/error-response.dto.js';
 import { AppConfig } from './config/app-config.service.js';
 
 export interface ConfigureAppOptions {
@@ -67,21 +68,79 @@ export function configureApp(app: NestExpressApplication, options: ConfigureAppO
   }
 }
 
+/**
+ * Builds the OpenAPI document without starting the HTTP server. Reused by the
+ * /docs UI and by scripts/export-openapi.mjs, so both always match.
+ */
+export function createOpenApiDocument(app: NestExpressApplication): OpenAPIObject {
+  const config = app.get(AppConfig);
+
+  return SwaggerModule.createDocument(app, buildSwaggerConfig(config));
+}
+
 function setupSwagger(app: NestExpressApplication, config: AppConfig): void {
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Auth API')
-    .setDescription(
-      'JWT authentication on NestJS + Prisma + PostgreSQL. Users are seeded; there are no user CRUD endpoints.',
-    )
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  const document = createOpenApiDocument(app);
 
   SwaggerModule.setup('docs', app, document, {
-    swaggerOptions: { persistAuthorization: true },
-    customSiteTitle: 'Auth API',
+    customSiteTitle: 'Auth API — Swagger',
+    swaggerOptions: {
+      persistAuthorization: true,
+      displayRequestDuration: true,
+      filter: true,
+      tryItOutEnabled: true,
+      tagsSorter: 'alpha',
+      operationsSorter: 'alpha',
+      docExpansion: 'list',
+      defaultModelsExpandDepth: 2,
+    },
   });
 
   new Logger('Swagger').log(`Swagger UI: http://localhost:${config.port}/docs`);
+}
+
+function buildSwaggerConfig(config: AppConfig): Omit<OpenAPIObject, 'paths'> {
+  return new DocumentBuilder()
+    .setTitle('Auth API')
+    .setDescription(
+      [
+        'JWT authentication service on NestJS 12, Prisma ORM 7 and PostgreSQL.',
+        '',
+        '- Users are seeded (`admin`, `user1`, `user2`, `user3`); user CRUD is intentionally absent.',
+        '- Access token lives 15 minutes. Refresh token lives 7 days and is rotated on every use.',
+        '- Every protected route validates the session and the user in PostgreSQL, so logout and refresh rotation take effect immediately.',
+        '',
+        'Use **Authorize** with the `accessToken` returned by `POST /api/v1/auth/login`.',
+      ].join('\n'),
+    )
+    .setVersion('1.0')
+    .addServer(`http://localhost:${config.port}`, 'Local development')
+    .addTag('auth', 'Login, refresh, logout and the current profile')
+    .addTag('users', 'Read-only access to seeded accounts (ADMIN only)')
+    .addTag('system', 'Health and readiness')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'Paste the accessToken from /api/v1/auth/login',
+      },
+      'access-token',
+    )
+    .addGlobalParameters({
+      name: 'X-Request-Id',
+      in: 'header',
+      required: false,
+      description: 'Optional correlation id (max 128 chars). Echoed in the response and logs.',
+      schema: {
+        type: 'string',
+        maxLength: 128,
+        example: '2df8aeaa-b1c8-4478-808c-8cd76701bc2f',
+      },
+    })
+    .addGlobalResponse({
+      status: 500,
+      description: 'Unexpected server error',
+      type: ErrorResponseDto,
+    })
+    .build();
 }

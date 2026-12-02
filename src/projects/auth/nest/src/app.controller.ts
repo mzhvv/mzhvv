@@ -13,6 +13,7 @@ import {
 } from '@nestjs/swagger';
 
 import { Public } from './common/decorators/public.decorator.js';
+import { ErrorResponseDto } from './common/dto/error-response.dto.js';
 import { PrismaService } from './prisma/prisma.service.js';
 
 @ApiTags('system')
@@ -23,13 +24,26 @@ export class AppController {
   @Public()
   @Version(VERSION_NEUTRAL)
   @Get('health')
-  @ApiOperation({ summary: 'Liveness/readiness probe, including a database round-trip' })
+  @ApiOperation({
+    summary: 'Health check',
+    description:
+      'Checks that the process is up and PostgreSQL answers a query. Version-neutral: call it without /v1.',
+  })
   @ApiOkResponse({
+    description: 'Process is up and the database is reachable',
     schema: {
-      example: { status: 'ok', database: 'up', uptime: 42, timestamp: '2026-01-01T00:00:00.000Z' },
+      example: {
+        status: 'ok',
+        database: 'up',
+        uptime: 42,
+        timestamp: '2026-12-02T01:47:01.723Z',
+      },
     },
   })
-  @ApiServiceUnavailableResponse({ description: 'Database is unreachable' })
+  @ApiServiceUnavailableResponse({
+    type: ErrorResponseDto,
+    description: 'Database is unreachable',
+  })
   async health(): Promise<{
     status: 'ok';
     database: 'up';

@@ -51,6 +51,20 @@ pnpm dev                    # http://localhost:3001/api/v1
 
 Swagger UI: <http://localhost:3001/docs>, OpenAPI JSON: <http://localhost:3001/docs-json>.
 
+## Swagger / OpenAPI
+
+- **UI:** <http://localhost:3001/docs> — кнопка **Authorize** принимает `accessToken` из логина.
+- **JSON:** <http://localhost:3001/docs-json>.
+- **Статический файл:** `openapi.json` в корне проекта, генерируется командой:
+
+```bash
+pnpm swagger:export   # build + openapi.json
+```
+
+Спека содержит теги `auth`/`users`/`system`, именованную Bearer-схему, примеры запросов и
+ответов, все реальные коды ошибок (`400`, `401`, `403`, `429`, `500`, `503`), общий заголовок
+`X-Request-Id` и сервер `http://localhost:3001`.
+
 Проверка живого сервиса (в отдельном терминале):
 
 ```bash
@@ -292,19 +306,20 @@ prisma migrate resolve --applied 20261202043000_init
 
 ## Скрипты
 
-| Команда          | Что делает                                  |
-| ---------------- | ------------------------------------------- |
-| `pnpm dev`       | `prisma generate` + `nest start --watch`    |
-| `pnpm build`     | `prisma generate` + `nest build` в `dist/`  |
-| `pnpm start`     | запуск собранного `dist/main.js`            |
-| `pnpm test`      | unit-тесты (mock-репозитории, без БД)       |
-| `pnpm test:e2e`  | Supertest e2e против реальной БД            |
-| `pnpm lint`      | ESLint (flat config, typescript-eslint)     |
-| `pnpm typecheck` | `tsc --noEmit`                              |
-| `pnpm check`     | lint + typecheck                            |
-| `pnpm smoke`     | smoke-проверка запущенного API              |
-| `pnpm db:setup`  | migrate deploy + seed                       |
-| `pnpm prisma:*`  | generate / migrate / deploy / seed / studio |
+| Команда               | Что делает                                  |
+| --------------------- | ------------------------------------------- |
+| `pnpm dev`            | `prisma generate` + `nest start --watch`    |
+| `pnpm build`          | `prisma generate` + `nest build` в `dist/`  |
+| `pnpm start`          | запуск собранного `dist/main.js`            |
+| `pnpm test`           | unit-тесты (mock-репозитории, без БД)       |
+| `pnpm test:e2e`       | Supertest e2e против реальной БД            |
+| `pnpm lint`           | ESLint (flat config, typescript-eslint)     |
+| `pnpm typecheck`      | `tsc --noEmit`                              |
+| `pnpm check`          | lint + typecheck                            |
+| `pnpm swagger:export` | build + `openapi.json`                      |
+| `pnpm smoke`          | smoke-проверка запущенного API              |
+| `pnpm db:setup`       | migrate deploy + seed                       |
+| `pnpm prisma:*`       | generate / migrate / deploy / seed / studio |
 
 ## Структура
 
@@ -315,7 +330,10 @@ auth/nest/
 │   ├── migrations/…/migration.sql # начальная миграция
 │   └── seed.ts                    # admin, user1..3 (идемпотентно)
 ├── prisma.config.ts               # Prisma CLI: DIRECT_URL, seed, migrations
-├── scripts/smoke.mjs              # smoke-проверка живого API
+├── openapi.json                   # статическая OpenAPI-спека (swagger:export)
+├── scripts/
+│   ├── smoke.mjs                  # smoke-проверка живого API
+│   └── export-openapi.mjs         # генерация openapi.json
 ├── test/
 │   ├── unit/                      # AuthService с mock-репозиториями
 │   └── e2e/                       # Supertest по полному HTTP-стеку

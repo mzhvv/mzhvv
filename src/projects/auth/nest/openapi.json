@@ -1,0 +1,650 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "description": "Checks that the process is up and PostgreSQL answers a query. Version-neutral: call it without /v1.",
+        "operationId": "AppController_health",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Process is up and the database is reachable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "status": "ok",
+                    "database": "up",
+                    "uptime": 42,
+                    "timestamp": "2026-12-02T01:47:01.723Z"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database is unreachable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Health check",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "description": "Read-only list of seeded accounts sorted by username. Requires the ADMIN role; user creation and deletion are intentionally not exposed.",
+        "operationId": "UsersController_list_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All seeded users, without password hashes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired access token, or inactive session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated user is not an ADMIN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List users",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Authenticates with a username or email. Returns a short-lived access token and a rotating refresh token.",
+        "operationId": "AuthController_login_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token pair and the authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON or validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials or disabled account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Login rate limit exceeded (5 requests per minute per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Sign in",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "description": "Consumes the refresh token exactly once, revokes its session and returns a new token pair. Reusing an already consumed token revokes every session of that user.",
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New token pair and the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON or validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid, expired, revoked, or already used refresh token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Refresh rate limit exceeded (20 requests per minute per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rotate refresh token",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "description": "Revokes the session referenced by the access token. Its refresh token and access token stop working immediately.",
+        "operationId": "AuthController_logout_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Session revoked (idempotent)"
+          },
+          "401": {
+            "description": "Missing, invalid, expired, or already revoked access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Sign out",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "description": "Returns the profile of the authenticated user.",
+        "operationId": "AuthController_me_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired access token, or inactive session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Current user",
+        "tags": [
+          "auth"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Auth API",
+    "description": "JWT authentication service on NestJS 12, Prisma ORM 7 and PostgreSQL.\n\n- Users are seeded (`admin`, `user1`, `user2`, `user3`); user CRUD is intentionally absent.\n- Access token lives 15 minutes. Refresh token lives 7 days and is rotated on every use.\n- Every protected route validates the session and the user in PostgreSQL, so logout and refresh rotation take effect immediately.\n\nUse **Authorize** with the `accessToken` returned by `POST /api/v1/auth/login`.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Login, refresh, logout and the current profile"
+    },
+    {
+      "name": "users",
+      "description": "Read-only access to seeded accounts (ADMIN only)"
+    },
+    {
+      "name": "system",
+      "description": "Health and readiness"
+    }
+  ],
+  "servers": [
+    {
+      "url": "http://localhost:3001",
+      "description": "Local development"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "access-token": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "description": "Paste the accessToken from /api/v1/auth/login"
+      }
+    },
+    "schemas": {
+      "ErrorResponseDto": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 401,
+            "description": "HTTP status code"
+          },
+          "message": {
+            "description": "Human-readable error message; an array for validation errors",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "example": "Invalid username/email or password"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unauthorized"
+          },
+          "timestamp": {
+            "type": "string",
+            "example": "2026-12-02T01:47:01.723Z",
+            "format": "date-time"
+          },
+          "path": {
+            "type": "string",
+            "example": "/api/v1/auth/login"
+          },
+          "requestId": {
+            "type": "string",
+            "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f",
+            "description": "Correlates the response with server logs (X-Request-Id)"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message",
+          "timestamp",
+          "path"
+        ]
+      },
+      "UserResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "86ff6432-bab6-4cc8-888e-4e544c3f0723",
+            "description": "User id"
+          },
+          "username": {
+            "type": "string",
+            "example": "admin",
+            "description": "Unique login name"
+          },
+          "email": {
+            "type": "string",
+            "example": "admin@example.com",
+            "format": "email"
+          },
+          "displayName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Administrator",
+            "description": "Optional human-readable name"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "USER"
+            ],
+            "example": "ADMIN",
+            "description": "ADMIN can list users"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true,
+            "description": "Disabled accounts cannot log in or refresh"
+          },
+          "lastLoginAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2026-12-02T01:33:53.849Z"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-02T01:33:33.077Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-02T01:33:53.944Z"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "email",
+          "displayName",
+          "role",
+          "isActive",
+          "lastLoginAt",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string",
+            "description": "Username or email address (case-insensitive)",
+            "example": "admin",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "description": "Account password (bcrypt is limited to 72 characters)",
+            "example": "Admin#2026",
+            "format": "password",
+            "minLength": 8,
+            "maxLength": 72
+          }
+        },
+        "required": [
+          "login",
+          "password"
+        ]
+      },
+      "AuthResponseDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "Short-lived JWT for the Authorization header",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NmZmNjQzMi1iYWI2LTRjYzgtODg4ZS00ZTU0NGMzZjA3MjMiLCJzaWQiOiI2OGIwNmMyYy1kZmEzLTQzMWQtOTZjZS1mMTI4NTEzODIyODciLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxNzUyMzMsImV4cCI6MTc5NjE3NjEzM30.signature"
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "Long-lived JWT used only by /api/v1/auth/refresh",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NmZmNjQzMi1iYWI2LTRjYzgtODg4ZS00ZTU0NGMzZjA3MjMiLCJzaWQiOiI2OGIwNmMyYy1kZmEzLTQzMWQtOTZjZS1mMTI4NTEzODIyODciLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MTc1MjMzLCJleHAiOjE3OTY3ODAwMzN9.signature"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expiresIn": {
+            "type": "number",
+            "description": "Access token lifetime in seconds",
+            "example": 900
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserResponseDto"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Refresh token issued by /api/v1/auth/login or /api/v1/auth/refresh",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NmZmNjQzMi1iYWI2LTRjYzgtODg4ZS00ZTU0NGMzZjA3MjMiLCJzaWQiOiI2OGIwNmMyYy1kZmEzLTQzMWQtOTZjZS1mMTI4NTEzODIyODciLCJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MTc1MjMzLCJleHAiOjE3OTY3ODAwMzN9.signature"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      }
+    }
+  }
+}
