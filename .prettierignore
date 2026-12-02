@@ -16,3 +16,9 @@ coverage/
 # lockfiles (generated, one big line)
 package-lock.yaml
 pnpm-lock.yaml
+
+# Prisma schema has its own formatter
+**/*.prisma
+
+# Prisma Client is generated
+**/src/generated/

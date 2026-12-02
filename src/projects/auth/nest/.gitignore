@@ -1,0 +1,10 @@
+# Prisma Client is generated from prisma/schema.prisma
+/src/generated/
+
+# Local environment with real credentials
+.env
+.env.local
+.env.*.local
+
+# Keep the template in version control (root .gitignore ignores .env*)
+!.env.example
