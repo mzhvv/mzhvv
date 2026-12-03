@@ -1,23 +1,16 @@
-import { Link, Outlet } from 'react-router';
-import { Button } from '@workspace/shadcn-ui-radix/components/button';
+import { Outlet } from 'react-router';
+import { AppHeader } from '@widgets/app-header/ui/app-header';
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-svh">
-      <Sidebar className="shrink-0 border-0 p-2 *:p-2">
-        <section>
-          <Button asChild variant="ghost">
-            <Link to="/">react-19</Link>
-          </Button>
-        </section>
-      </Sidebar>
-      <div className="flex grow flex-col">
+    <div className="flex min-h-svh flex-col bg-muted/20">
+      <AppHeader />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <Outlet />
-      </div>
+      </main>
+      <footer className="border-t py-4 text-center text-xs text-muted-foreground">
+        Auth Demo · NestJS + Prisma + React 19
+      </footer>
     </div>
   );
 }
-
-const Sidebar = ({ className, children }: { className: string; children: React.ReactNode }) => {
-  return <header className={className}>{children}</header>;
-};

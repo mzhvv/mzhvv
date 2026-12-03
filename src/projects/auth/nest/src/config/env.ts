@@ -28,7 +28,9 @@ export const envSchema = z.object({
   JWT_AUDIENCE: z.string().min(1).default('auth-nest-api'),
 
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
-  CORS_ORIGINS: z.string().default('http://localhost:3000,http://localhost:5173'),
+  CORS_ORIGINS: z
+    .string()
+    .default('http://localhost:3000,http://localhost:5173,http://localhost:5174,http://localhost:4173'),
   TRUST_PROXY: booleanString.default(false),
   SWAGGER_ENABLED: booleanString.default(false),
 });

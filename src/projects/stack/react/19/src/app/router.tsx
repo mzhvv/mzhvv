@@ -1,14 +1,47 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
-import Home from '@pages/home';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { RequireAuth } from '@app/guards/require-auth';
+import { RequireGuest } from '@app/guards/require-guest';
+import { HomePage, LoginPage, UsersPage } from '@app/lazy-pages';
 import Main from '@pages/main';
+import { LazyPage } from '@shared/ui/lazy-page';
 
 const routes = [
   {
-    element: <Main.Layout />,
+    path: '/login',
+    element: (
+      <RequireGuest>
+        <LazyPage>
+          <LoginPage />
+        </LazyPage>
+      </RequireGuest>
+    ),
+  },
+  {
+    element: (
+      <RequireAuth>
+        <Main.Layout />
+      </RequireAuth>
+    ),
     children: [
       {
-        path: '/',
-        element: <Home.Page />,
+        index: true,
+        element: (
+          <LazyPage>
+            <HomePage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: 'users',
+        element: (
+          <LazyPage>
+            <UsersPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: '*',
+        element: <Navigate to="/" replace />,
       },
     ],
   },

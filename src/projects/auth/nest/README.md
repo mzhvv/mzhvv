@@ -283,23 +283,23 @@ prisma migrate resolve --applied 20261202043000_init
 
 ## Переменные окружения
 
-| Переменная                | Обязательна | По умолчанию        | Назначение                                      |
-| ------------------------- | ----------- | ------------------- | ----------------------------------------------- |
-| `NODE_ENV`                | нет         | `development`       | окружение                                       |
-| `PORT`                    | нет         | `3001`              | порт HTTP                                       |
-| `DATABASE_URL`            | да          | —                   | pooled PostgreSQL для приложения                |
-| `DIRECT_URL`              | для CLI     | —                   | прямой PostgreSQL для migrate/seed/studio       |
-| `JWT_ACCESS_SECRET`       | да          | —                   | секрет access-токенов (≥32 символов)            |
-| `JWT_REFRESH_SECRET`      | да          | —                   | секрет refresh-токенов (≥32 символов)           |
-| `JWT_ACCESS_TTL_SECONDS`  | нет         | `900`               | время жизни access-токена                       |
-| `JWT_REFRESH_TTL_SECONDS` | нет         | `604800`            | время жизни refresh-токена                      |
-| `JWT_ISSUER`              | нет         | `auth-nest`         | `iss` в токенах                                 |
-| `JWT_AUDIENCE`            | нет         | `auth-nest-api`     | `aud` в токенах                                 |
-| `BCRYPT_ROUNDS`           | нет         | `12`                | cost bcrypt (10–15)                             |
-| `CORS_ORIGINS`            | нет         | localhost:3000,5173 | список origin через запятую или `*`             |
-| `TRUST_PROXY`             | нет         | `false`             | доверять `X-Forwarded-For` (за прокси — `true`) |
-| `SWAGGER_ENABLED`         | нет         | `false`             | включить `/docs`                                |
-| `SEED_*_PASSWORD`         | нет         | см. таблицу выше    | пароли сида                                     |
+| Переменная                | Обязательна | По умолчанию           | Назначение                                      |
+| ------------------------- | ----------- | ---------------------- | ----------------------------------------------- |
+| `NODE_ENV`                | нет         | `development`          | окружение                                       |
+| `PORT`                    | нет         | `3001`                 | порт HTTP                                       |
+| `DATABASE_URL`            | да          | —                      | pooled PostgreSQL для приложения                |
+| `DIRECT_URL`              | для CLI     | —                      | прямой PostgreSQL для migrate/seed/studio       |
+| `JWT_ACCESS_SECRET`       | да          | —                      | секрет access-токенов (≥32 символов)            |
+| `JWT_REFRESH_SECRET`      | да          | —                      | секрет refresh-токенов (≥32 символов)           |
+| `JWT_ACCESS_TTL_SECONDS`  | нет         | `900`                  | время жизни access-токена                       |
+| `JWT_REFRESH_TTL_SECONDS` | нет         | `604800`               | время жизни refresh-токена                      |
+| `JWT_ISSUER`              | нет         | `auth-nest`            | `iss` в токенах                                 |
+| `JWT_AUDIENCE`            | нет         | `auth-nest-api`        | `aud` в токенах                                 |
+| `BCRYPT_ROUNDS`           | нет         | `12`                   | cost bcrypt (10–15)                             |
+| `CORS_ORIGINS`            | нет         | 3000, 5173, 5174, 4173 | список origin через запятую или `*`             |
+| `TRUST_PROXY`             | нет         | `false`                | доверять `X-Forwarded-For` (за прокси — `true`) |
+| `SWAGGER_ENABLED`         | нет         | `false`                | включить `/docs`                                |
+| `SEED_*_PASSWORD`         | нет         | см. таблицу выше       | пароли сида                                     |
 
 Секреты генерируются так: `openssl rand -base64 48`. Валидация env — zod, при ошибке приложение
 не стартует и печатает список проблемных переменных.

@@ -1,0 +1,2 @@
+# Keep the environment template in version control (root .gitignore ignores .env*)
+!.env.example
