@@ -1,17 +1,39 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RequireAuth } from '@app/guards/require-auth';
 import { RequireGuest } from '@app/guards/require-guest';
-import { HomePage, LoginPage, UsersPage } from '@app/lazy-pages';
+import { AuthLoginPage, AuthPage, DashboardPage, HomePage, UsersPage } from '@app/lazy-pages';
 import Main from '@pages/main';
 import { LazyPage } from '@shared/ui/lazy-page';
 
 const routes = [
   {
-    path: '/login',
+    index: true,
+    element: <Navigate to="/auth" replace />,
+  },
+  {
+    path: 'home',
+    element: (
+      <LazyPage>
+        <HomePage />
+      </LazyPage>
+    ),
+  },
+  {
+    path: 'auth',
     element: (
       <RequireGuest>
         <LazyPage>
-          <LoginPage />
+          <AuthPage />
+        </LazyPage>
+      </RequireGuest>
+    ),
+  },
+  {
+    path: 'auth/login',
+    element: (
+      <RequireGuest>
+        <LazyPage>
+          <AuthLoginPage />
         </LazyPage>
       </RequireGuest>
     ),
@@ -24,15 +46,15 @@ const routes = [
     ),
     children: [
       {
-        index: true,
+        path: 'dashboard',
         element: (
           <LazyPage>
-            <HomePage />
+            <DashboardPage />
           </LazyPage>
         ),
       },
       {
-        path: 'users',
+        path: 'dashboard/users',
         element: (
           <LazyPage>
             <UsersPage />
@@ -41,7 +63,7 @@ const routes = [
       },
       {
         path: '*',
-        element: <Navigate to="/" replace />,
+        element: <Navigate to="/home" replace />,
       },
     ],
   },

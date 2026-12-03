@@ -17,7 +17,7 @@ export function useSignOut() {
       // Token can already be expired; local cleanup still has to happen.
     } finally {
       dispatch(sessionCleared());
-      navigate('/login', { replace: true });
+      navigate('/auth', { replace: true });
     }
   }, [dispatch, logout, navigate]);
 

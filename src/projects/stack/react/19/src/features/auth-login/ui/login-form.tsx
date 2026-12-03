@@ -57,7 +57,7 @@ export function LoginForm({ account }: LoginFormProps) {
     try {
       const result = await login(values).unwrap();
       dispatch(credentialsReceived(result));
-      navigate('/', { replace: true });
+      navigate('/dashboard', { replace: true });
     } catch (error) {
       setServerError(getApiErrorMessage(error));
     }

@@ -27,6 +27,7 @@ export function ProfilePicker({ value, onChange }: ProfilePickerProps) {
             <RadioGroupItem id={inputId} value={account.username} className="peer sr-only" />
             <Label
               htmlFor={inputId}
+              onClick={() => onChange(account.username)}
               className={cn(
                 'flex cursor-pointer flex-col gap-3 rounded-xl border border-border bg-card p-3 leading-tight font-normal transition-colors',
                 'hover:bg-muted/50',

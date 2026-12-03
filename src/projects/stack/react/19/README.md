@@ -58,26 +58,33 @@ VITE_DEMO_MODE=true
 
 ## Маршруты
 
-| Путь     | Доступ                 | Что показывает                              |
-| -------- | ---------------------- | ------------------------------------------- |
-| `/login` | только гость           | выбор профиля + форма пароля                |
-| `/`      | авторизованный         | профиль, состояние сессии, быстрые действия |
-| `/users` | авторизованный + ADMIN | read-only таблица пользователей             |
+| Путь               | Доступ                 | Что показывает                              |
+| ------------------ | ---------------------- | ------------------------------------------- |
+| `/`                | публичный              | главная страница, работает без авторизации  |
+| `/auth`            | только гость           | выбор профиля                               |
+| `/auth/login`      | только гость           | форма пароля выбранного профиля             |
+| `/dashboard`       | авторизованный         | профиль, состояние сессии, быстрые действия |
+| `/dashboard/users` | авторизованный + ADMIN | read-only таблица пользователей             |
 
-`RequireAuth` показывает загрузку во время восстановления сессии и редиректит на `/login` без
-токенов. `RequireGuest` не пускает авторизованного пользователя на логин. `/users` дополнительно
-проверяет роль и редиректит USER-а на `/`.
+Главная `/` не требует токенов и не делает API-запросов. `RequireAuth` показывает загрузку во
+время восстановления сессии и редиректит на `/auth` без токенов. `RequireGuest` не пускает
+авторизованного пользователя на `/auth` и `/auth/login`, отправляя на `/dashboard`.
+`/dashboard/users` дополнительно проверяет роль и редиректит USER-а на `/dashboard`.
 
 ## Как работает авторизация
 
 ```text
-LoginPage
-  └─ ProfilePicker (radio cards: user1..3 + admin)
-       └─ LoginForm (react-hook-form + zod)
-            └─ POST /api/v1/auth/login
-                 └─ Redux: credentialsReceived(tokens, user)
-                      ├─ localStorage: accessToken + refreshToken (versioned key)
-                      └─ navigate('/')
+/
+  └─ redirect -> /auth
+
+/auth
+  ├─ ProfilePicker (user1..3 + admin)
+  │    └─ click -> /auth/login?profile=<user>, fields prefilled
+  └─ LoginForm (react-hook-form + zod)
+       └─ POST /api/v1/auth/login
+            └─ Redux: credentialsReceived(tokens, user)
+                 ├─ localStorage: accessToken + refreshToken (versioned key)
+                 └─ navigate('/dashboard')
 
 App load
   └─ SessionBootstrap
@@ -101,7 +108,7 @@ Any API call
 - **Форма** (`src/features/auth-login`) — zod-схема, `zodResolver`, `Field`/`FieldError` из
   shadcn, ошибки backend-а маппятся в человекочитаемый `Alert`.
 - **Переключение профиля** — `useSignOut` вызывает `/auth/logout`, очищает Redux/localStorage и
-  возвращает на `/login`. Если запрос не удался, локальная сессия всё равно очищается.
+  возвращает на `/auth`. Если запрос не удался, локальная сессия всё равно очищается.
 - **Хранение** — только два токена, ключ `auth-nest.session.v1`; профиль всегда перезапрашивается
   через `/auth/me`, поэтому старые данные пользователя не залипают.
 
@@ -125,10 +132,12 @@ src/
 │   ├── app-header/          # nav + avatar dropdown + logout
 │   └── profile-picker/      # profile cards
 ├── pages/app/
-│   ├── login/               # profile picker + form
-│   ├── home/                # dashboard
-│   ├── users/               # ADMIN table
-│   └── layout.tsx           # protected shell
+│   ├── home/                # публичная главная
+│   ├── auth/                # карточки профилей + форма
+│   │   └── login/           # то же для ?profile=...
+│   ├── dashboard/           # защищённый дашборд
+│   │   └── users/           # ADMIN-таблица
+│   └── layout.tsx           # защищённый shell
 └── shared/
     ├── api/                 # types + error mapping
     ├── config/env.ts
@@ -151,8 +160,9 @@ pnpm --filter react-19 build       # production build
 
 Ручной сценарий проверки:
 
-1. `/login` — выбрать User 1, войти, увидеть дашборд.
-2. Открыть меню аватара → «Сменить профиль».
-3. Выбрать Admin, войти, открыть «Пользователи» — таблица из 4 аккаунтов.
-4. Перезагрузить страницу — сессия восстанавливается.
-5. Проверить мобильную ширину (390px) — нет горизонтального скролла.
+1. `/home` без авторизации — главная открывается, приложение не падает, есть ссылки на auth.
+2. `/` → редирект на `/auth`; нажать User 1/2/Admin (логин/пароль подставятся) → «Войти» → `/dashboard`.
+3. Открыть меню аватара → «Сменить профиль» → снова `/auth`.
+4. `/auth` → Admin → «Войти» → `/dashboard/users`, таблица из 4 аккаунтов.
+5. Перезагрузить `/dashboard` — сессия восстанавливается.
+6. Проверить мобильную ширину (390px) — нет горизонтального скролла.

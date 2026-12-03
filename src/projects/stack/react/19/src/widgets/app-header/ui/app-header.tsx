@@ -40,7 +40,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-6">
-          <NavLink to="/" className="flex items-center gap-2.5">
+          <NavLink to="/home" className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground [&_svg]:size-4">
               <ShieldCheckIcon />
             </span>
@@ -49,7 +49,7 @@ export function AppHeader() {
 
           <nav className="hidden items-center gap-1 sm:flex" aria-label="Основная навигация">
             <NavLink
-              to="/"
+              to="/dashboard"
               end
               className={({ isActive }) =>
                 cn(buttonVariants({ variant: 'ghost', size: 'sm' }), isActive && 'bg-muted')
@@ -61,7 +61,7 @@ export function AppHeader() {
 
             {isAdmin ? (
               <NavLink
-                to="/users"
+                to="/dashboard/users"
                 className={({ isActive }) =>
                   cn(buttonVariants({ variant: 'ghost', size: 'sm' }), isActive && 'bg-muted')
                 }
@@ -99,13 +99,13 @@ export function AppHeader() {
             <DropdownMenuSeparator />
 
             <DropdownMenuGroup>
-              <DropdownMenuItem onSelect={() => navigate('/')}>
+              <DropdownMenuItem onSelect={() => navigate('/dashboard')}>
                 <LayoutDashboardIcon />
                 Дашборд
               </DropdownMenuItem>
 
               {isAdmin ? (
-                <DropdownMenuItem onSelect={() => navigate('/users')}>
+                <DropdownMenuItem onSelect={() => navigate('/dashboard/users')}>
                   <UsersIcon />
                   Пользователи
                 </DropdownMenuItem>

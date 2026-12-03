@@ -32,7 +32,7 @@ export default function UsersPage() {
   const isAdmin = useAppSelector(selectIsAdmin);
 
   if (!isAdmin) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <UsersContent />;

@@ -12,7 +12,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }
 
   if (status !== 'authenticated') {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/auth" replace />;
   }
 
   return <>{children}</>;
