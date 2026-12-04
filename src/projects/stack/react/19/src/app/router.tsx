@@ -1,50 +1,51 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { RequireAuth } from '@app/guards/require-auth';
 import { RequireGuest } from '@app/guards/require-guest';
-import { AuthLoginPage, AuthPage, DashboardPage, HomePage, UsersPage } from '@app/lazy-pages';
+import { AuthLoginPage, AuthPage, DashboardPage, UsersPage } from '@app/lazy-pages';
+import Home from '@pages/home';
 import Main from '@pages/main';
 import { LazyPage } from '@shared/ui/lazy-page';
 
 const routes = [
   {
-    index: true,
-    element: <Navigate to="/auth" replace />,
-  },
-  {
-    path: 'home',
-    element: (
-      <LazyPage>
-        <HomePage />
-      </LazyPage>
-    ),
-  },
-  {
-    path: 'auth',
-    element: (
-      <RequireGuest>
-        <LazyPage>
-          <AuthPage />
-        </LazyPage>
-      </RequireGuest>
-    ),
-  },
-  {
-    path: 'auth/login',
-    element: (
-      <RequireGuest>
-        <LazyPage>
-          <AuthLoginPage />
-        </LazyPage>
-      </RequireGuest>
-    ),
-  },
-  {
-    element: (
-      <RequireAuth>
-        <Main.Layout />
-      </RequireAuth>
-    ),
+    element: <Main.Layout />,
     children: [
+      {
+        path: '/',
+        element: <Home.Page />,
+      },
+      {
+        path: 'auth',
+        element: (
+          <RequireGuest>
+            <LazyPage>
+              <AuthPage />
+            </LazyPage>
+          </RequireGuest>
+        ),
+        children: [
+          {
+            path: 'login',
+            element: (
+              <RequireGuest>
+                <LazyPage>
+                  <AuthLoginPage />
+                </LazyPage>
+              </RequireGuest>
+            ),
+          },
+        ],
+      },
+      {
+        path: 'login',
+        element: (
+          <RequireGuest>
+            <LazyPage>
+              <AuthLoginPage />
+            </LazyPage>
+          </RequireGuest>
+        ),
+      },
       {
         path: 'dashboard',
         element: (
@@ -52,15 +53,18 @@ const routes = [
             <DashboardPage />
           </LazyPage>
         ),
+        children: [
+          {
+            path: 'users',
+            element: (
+              <LazyPage>
+                <UsersPage />
+              </LazyPage>
+            ),
+          },
+        ],
       },
-      {
-        path: 'dashboard/users',
-        element: (
-          <LazyPage>
-            <UsersPage />
-          </LazyPage>
-        ),
-      },
+
       {
         path: '*',
         element: <Navigate to="/home" replace />,
