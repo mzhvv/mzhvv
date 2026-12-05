@@ -1,6 +1,6 @@
 # react-19 — Auth Demo
 
-Фронтенд к сервису `src/projects/auth/nest`: выбор профиля, вход по паролю, защищённые страницы
+Фронтенд к сервису `src/services/auth/nest`: выбор профиля, вход по паролю, защищённые страницы
 и read-only список пользователей для ADMIN.
 
 Стек: **React 19 + Vite + Redux Toolkit/RTK Query + react-hook-form + zod + shadcn/ui (Radix) +
@@ -60,16 +60,23 @@ VITE_DEMO_MODE=true
 
 | Путь               | Доступ                 | Что показывает                              |
 | ------------------ | ---------------------- | ------------------------------------------- |
-| `/`                | публичный              | главная страница, работает без авторизации  |
-| `/auth`            | только гость           | выбор профиля                               |
-| `/auth/login`      | только гость           | форма пароля выбранного профиля             |
+| `/`                | публичный              | редирект на `/auth`                         |
+| `/home`            | публичный              | главная страница со ссылками на auth        |
+| `/auth`            | только гость           | карточки профилей + форма                   |
+| `/auth/login`      | только гость           | то же для выбранного `?profile=...`         |
+| `/login`           | публичный              | редирект на `/auth/login`                   |
 | `/dashboard`       | авторизованный         | профиль, состояние сессии, быстрые действия |
 | `/dashboard/users` | авторизованный + ADMIN | read-only таблица пользователей             |
 
-Главная `/` не требует токенов и не делает API-запросов. `RequireAuth` показывает загрузку во
-время восстановления сессии и редиректит на `/auth` без токенов. `RequireGuest` не пускает
-авторизованного пользователя на `/auth` и `/auth/login`, отправляя на `/dashboard`.
-`/dashboard/users` дополнительно проверяет роль и редиректит USER-а на `/dashboard`.
+- `/` → `/auth`.
+- `/auth?profile=user1` → `/auth/login?profile=user1`.
+- Клик по карточке подставляет логин/пароль и ведёт на `/auth/login?profile=…`.
+- `/home` не требует токенов, не делает API-запросов и содержит ссылки на `/auth`.
+
+`RequireAuth` показывает загрузку во время восстановления сессии и редиректит на `/auth` без
+токенов. `RequireGuest` не пускает авторизованного пользователя на `/auth` и `/auth/login`,
+отправляя на `/dashboard`. `/dashboard/users` дополнительно проверяет роль и редиректит USER-а
+на `/dashboard`.
 
 ## Как работает авторизация
 
@@ -129,7 +136,7 @@ src/
 │   ├── auth-login/          # zod schema + login form
 │   └── auth-logout/         # useSignOut
 ├── widgets/
-│   ├── app-header/          # nav + avatar dropdown + logout
+│   ├── auth-shell/          # общий каркас auth-экранов
 │   └── profile-picker/      # profile cards
 ├── pages/app/
 │   ├── home/                # публичная главная
@@ -137,7 +144,7 @@ src/
 │   │   └── login/           # то же для ?profile=...
 │   ├── dashboard/           # защищённый дашборд
 │   │   └── users/           # ADMIN-таблица
-│   └── layout.tsx           # защищённый shell
+│   └── layout.tsx           # sidebar-shell дашборда
 └── shared/
     ├── api/                 # types + error mapping
     ├── config/env.ts
@@ -148,8 +155,13 @@ src/
 Компоненты shadcn/ui добавлены в общий пакет
 [`@workspace/shadcn-ui-radix`](../../../../packages/shadcn-ui/apps/radix): `card`, `input`,
 `label`, `field`, `avatar`, `badge`, `alert`, `separator`, `skeleton`, `spinner`, `table`,
-`dropdown-menu`, `radio-group`, `input-group`. Импорт — через
+`dropdown-menu`, `radio-group`, `input-group`, `sidebar`, `sheet`, `tooltip`. Импорт — через
 `@workspace/shadcn-ui-radix/components/<name>`.
+
+`components.json` пакета использует package-aliases
+(`@workspace/shadcn-ui-radix/components`, `.../hooks`, `.../lib/utils`), поэтому новые компоненты
+shadcn генерируют импорты, которые Vite резолвит через `exports` пакета. Для хуков добавлен
+экспорт `./hooks/*`.
 
 ## Проверки
 

@@ -1,5 +1,6 @@
 packages:
   - 'src/projects/*/**'
+  - 'src/services/*/**'
   - 'src/packages/*/**'
 
 overrides:

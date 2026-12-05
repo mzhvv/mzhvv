@@ -40,6 +40,10 @@
       "types": "./src/blocks/test-block/index.tsx",
       "default": "./src/blocks/test-block/index.tsx"
     },
+    "./blocks/*": {
+      "types": "./src/blocks/*.tsx",
+      "default": "./src/blocks/*.tsx"
+    },
     "./components/*": {
       "types": "./src/components/*.tsx",
       "default": "./src/components/*.tsx"
@@ -47,6 +51,10 @@
     "./lib/*": {
       "types": "./src/lib/*.ts",
       "default": "./src/lib/*.ts"
+    },
+    "./hooks/*": {
+      "types": "./src/hooks/*.ts",
+      "default": "./src/hooks/*.ts"
     },
     "./utils": {
       "types": "./src/lib/utils.ts",

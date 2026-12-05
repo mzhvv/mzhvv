@@ -38,14 +38,14 @@ PostgreSQL (схема auth)
 
 # 2. Старт приложения
 
-Точка входа — [main.ts](src/projects/auth/nest/src/main.ts#L25).
+Точка входа — [main.ts](src/services/auth/nest/src/main.ts#L25).
 
 По шагам:
 
 1. Подключается `reflect-metadata` — без него не работают декораторы Nest и DI.
 2. Вешаются обработчики `unhandledRejection` и `uncaughtException`, чтобы падение фонового промиса не убивало процесс молча.
 3. `NestFactory.create(AppModule)` собирает DI-контейнер.
-4. `configureApp(app)` из [bootstrap.ts](src/projects/auth/nest/src/bootstrap.ts#L18) настраивает:
+4. `configureApp(app)` из [bootstrap.ts](src/services/auth/nest/src/bootstrap.ts#L18) настраивает:
    - `trust proxy` (для корректного IP за nginx/Vercel);
    - `X-Request-Id` middleware;
    - helmet + CSP;
@@ -57,7 +57,7 @@ PostgreSQL (схема auth)
 5. `app.enableShutdownHooks()` — корректное закрытие при SIGTERM/SIGINT.
 6. `app.listen(PORT, '0.0.0.0')`.
 
-Nest при инициализации подключает модули и провайдеры. Глобальные штуки зарегистрированы в [app.module.ts](src/projects/auth/nest/src/app.module.ts#L38-L44):
+Nest при инициализации подключает модули и провайдеры. Глобальные штуки зарегистрированы в [app.module.ts](src/services/auth/nest/src/app.module.ts#L38-L44):
 
 ```ts
 { provide: APP_FILTER,       useClass: AllExceptionsFilter }
@@ -111,7 +111,7 @@ Nest при инициализации подключает модули и пр
 }
 ```
 
-Фильтр — [all-exceptions.filter.ts](src/projects/auth/nest/src/common/filters/all-exceptions.filter.ts#L19), логгер — [logging.interceptor.ts](src/projects/auth/nest/src/common/interceptors/logging.interceptor.ts#L19).
+Фильтр — [all-exceptions.filter.ts](src/services/auth/nest/src/common/filters/all-exceptions.filter.ts#L19), логгер — [logging.interceptor.ts](src/services/auth/nest/src/common/interceptors/logging.interceptor.ts#L19).
 
 ---
 
@@ -123,7 +123,7 @@ Nest при инициализации подключает модули и пр
 { "login": "admin", "password": "Admin#2026" }
 ```
 
-Контроллер — [auth.controller.ts](src/projects/auth/nest/src/auth/auth.controller.ts#L56), сервис — [auth.service.ts](src/projects/auth/nest/src/auth/auth.service.ts#L37).
+Контроллер — [auth.controller.ts](src/services/auth/nest/src/auth/auth.controller.ts#L56), сервис — [auth.service.ts](src/services/auth/nest/src/auth/auth.service.ts#L37).
 
 ### Шаг 1. ThrottlerGuard
 
@@ -186,7 +186,7 @@ Authorization: Bearer <accessToken>
 
 ### JwtAuthGuard
 
-Файл — [jwt-auth.guard.ts](src/projects/auth/nest/src/auth/guards/jwt-auth.guard.ts#L31).
+Файл — [jwt-auth.guard.ts](src/services/auth/nest/src/auth/guards/jwt-auth.guard.ts#L31).
 
 1. Проверяет, помечен ли маршрут `@Public()`. Если да — пропускает без токена (health, login, refresh).
 2. Достаёт токен из заголовка `Authorization: Bearer …`.
@@ -240,7 +240,7 @@ session.findFirst({
 
 `POST /api/v1/auth/refresh` с `refreshToken`.
 
-Сервис — [auth.service.ts](src/projects/auth/nest/src/auth/auth.service.ts#L68), репозиторий — [session.repository.ts](src/projects/auth/nest/src/auth/repositories/session.repository.ts#L109).
+Сервис — [auth.service.ts](src/services/auth/nest/src/auth/auth.service.ts#L68), репозиторий — [session.repository.ts](src/services/auth/nest/src/auth/repositories/session.repository.ts#L109).
 
 ```text
 1. Проверить подпись/exp/iss/aud/typ=refresh
@@ -323,7 +323,7 @@ model Session {
 
 # 9. База данных
 
-Схема — [schema.prisma](src/projects/auth/nest/prisma/schema.prisma#L26). Проект живёт в отдельной схеме **`auth`**, чтобы не трогать `public` (там уже была чужая таблица `tasks`).
+Схема — [schema.prisma](src/services/auth/nest/prisma/schema.prisma#L26). Проект живёт в отдельной схеме **`auth`**, чтобы не трогать `public` (там уже была чужая таблица `tasks`).
 
 ```text
 auth.users
@@ -354,7 +354,7 @@ auth."Role" = ADMIN | USER
 
 # 10. Конфигурация и подключение к БД
 
-Валидация env — [env.ts](src/projects/auth/nest/src/config/env.ts#L19), типизированный доступ — `AppConfig`.
+Валидация env — [env.ts](src/services/auth/nest/src/config/env.ts#L19), типизированный доступ — `AppConfig`.
 
 `ConfigModule.forRoot({ validate: validateEnv })`:
 
@@ -383,7 +383,7 @@ auth."Role" = ADMIN | USER
 new PrismaPg({ connectionString: config.databaseUrl, max: 10 });
 ```
 
-`DIRECT_URL` используется только Prisma CLI в [prisma.config.ts](src/projects/auth/nest/prisma.config.ts). Это важно: PgBouncer не любит DDL и shadow database, поэтому миграции идут напрямую.
+`DIRECT_URL` используется только Prisma CLI в [prisma.config.ts](src/services/auth/nest/prisma.config.ts). Это важно: PgBouncer не любит DDL и shadow database, поэтому миграции идут напрямую.
 
 ---
 
@@ -411,13 +411,13 @@ new PrismaPg({ connectionString: config.databaseUrl, max: 10 });
 - `@ApiProperty` — схемы DTO и примеры;
 - `@ApiBearerAuth('access-token')` — замок на защищённых маршрутах.
 
-`createOpenApiDocument()` в [bootstrap.ts](src/projects/auth/nest/src/bootstrap.ts#L75) — единый источник и для `/docs`, и для экспорта. Поэтому UI и `openapi.json` не расходятся.
+`createOpenApiDocument()` в [bootstrap.ts](src/services/auth/nest/src/bootstrap.ts#L75) — единый источник и для `/docs`, и для экспорта. Поэтому UI и `openapi.json` не расходятся.
 
 Доступно:
 
 - UI — `/docs`;
 - JSON — `/docs-json`;
-- статический файл — [openapi.json](src/projects/auth/nest/openapi.json);
+- статический файл — [openapi.json](src/services/auth/nest/openapi.json);
 - пересборка — `pnpm swagger:export`.
 
 В спеке есть именованная Bearer-схема, глобальный `X-Request-Id`, сервер `http://localhost:3001`, примеры и все реальные коды ошибок.
@@ -426,13 +426,13 @@ new PrismaPg({ connectionString: config.databaseUrl, max: 10 });
 
 # 13. Тесты
 
-**Unit** — [auth.service.test.mjs](src/projects/auth/nest/test/unit/auth.service.test.mjs#L58):
+**Unit** — [auth.service.test.mjs](src/services/auth/nest/test/unit/auth.service.test.mjs#L58):
 
 - `Test.createTestingModule` + mock-репозитории;
 - БД не нужна;
 - проверяют логин, неверный пароль, неизвестный логин, disabled-аккаунт, reuse detection, ротацию, logout.
 
-**E2E** — [app.e2e.test.mjs](src/projects/auth/nest/test/e2e/app.e2e.test.mjs#L37):
+**E2E** — [app.e2e.test.mjs](src/services/auth/nest/test/e2e/app.e2e.test.mjs#L37):
 
 - поднимают настоящий `AppModule` через `@nestjs/testing`;
 - применяют тот же `configureApp`, что и production;
@@ -440,14 +440,14 @@ new PrismaPg({ connectionString: config.databaseUrl, max: 10 });
 - используют реальную БД и сид;
 - проверяют health, логин, `/me`, RBAC, валидацию, ротацию, отзыв старого access, logout.
 
-**Smoke** — [smoke.mjs](src/projects/auth/nest/scripts/smoke.mjs) — 16 проверок против уже запущенного сервера.
+**Smoke** — [smoke.mjs](src/services/auth/nest/scripts/smoke.mjs) — 16 проверок против уже запущенного сервера.
 
 ---
 
 # 14. Команды
 
 ```bash
-cd src/projects/auth/nest
+cd src/services/auth/nest
 
 pnpm db:setup        # миграции + сид
 pnpm dev             # watch-режим, порт 3001

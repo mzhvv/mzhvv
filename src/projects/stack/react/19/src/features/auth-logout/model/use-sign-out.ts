@@ -10,15 +10,17 @@ export function useSignOut() {
   const navigate = useNavigate();
   const [logout, { isLoading }] = useLogoutMutation();
 
-  const signOut = useCallback(async () => {
-    try {
-      await logout().unwrap();
-    } catch {
-      // Token can already be expired; local cleanup still has to happen.
-    } finally {
-      dispatch(sessionCleared());
-      navigate('/auth', { replace: true });
-    }
+  const signOut = useCallback(() => {
+    // Clear the local session immediately: logout must not depend on a slow
+    // or unreachable backend. The server-side revocation is best-effort.
+    void logout()
+      .unwrap()
+      .catch(() => {
+        // The token may already be expired or the API may be down.
+      });
+
+    dispatch(sessionCleared());
+    navigate('/auth', { replace: true });
   }, [dispatch, logout, navigate]);
 
   return { signOut, isPending: isLoading };

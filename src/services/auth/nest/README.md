@@ -43,7 +43,7 @@ DIRECT_URL="postgres://...@db.prisma.io:5432/postgres?sslmode=require"
 # из корня монорепозитория
 pnpm install
 
-cd src/projects/auth/nest
+cd src/services/auth/nest
 cp .env.example .env        # файл .env уже создан в этом рабочем каталоге
 pnpm db:setup               # миграции + сид пользователей
 pnpm dev                    # http://localhost:3001/api/v1
@@ -324,7 +324,7 @@ prisma migrate resolve --applied 20261202043000_init
 ## Структура
 
 ```text
-auth/nest/
+services/auth/nest/
 ├── prisma/
 │   ├── schema.prisma              # модели User/Session, схема auth
 │   ├── migrations/…/migration.sql # начальная миграция

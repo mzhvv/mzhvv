@@ -13,11 +13,11 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
+    "components": "@workspace/shadcn-ui-radix/components",
+    "utils": "@workspace/shadcn-ui-radix/lib/utils",
+    "ui": "@workspace/shadcn-ui-radix/components",
+    "lib": "@workspace/shadcn-ui-radix/lib",
+    "hooks": "@workspace/shadcn-ui-radix/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",
