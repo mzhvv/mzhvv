@@ -13,7 +13,7 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@workspace/shadcn-ui-radix/components",
+    "components": "@workspace/shadcn-ui-radix/blocks",
     "utils": "@workspace/shadcn-ui-radix/lib/utils",
     "ui": "@workspace/shadcn-ui-radix/components",
     "lib": "@workspace/shadcn-ui-radix/lib",

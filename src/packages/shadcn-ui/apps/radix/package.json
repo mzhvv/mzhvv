@@ -36,13 +36,17 @@
     "src"
   ],
   "exports": {
-    "./blocks/test-block": {
-      "types": "./src/blocks/test-block/index.tsx",
-      "default": "./src/blocks/test-block/index.tsx"
-    },
     "./blocks/*": {
+      "types": "./src/blocks/*/index.tsx",
+      "default": "./src/blocks/*/index.tsx"
+    },
+    "./blocks/*.tsx": {
       "types": "./src/blocks/*.tsx",
       "default": "./src/blocks/*.tsx"
+    },
+    "./blocks/*.ts": {
+      "types": "./src/blocks/*.ts",
+      "default": "./src/blocks/*.ts"
     },
     "./components/*": {
       "types": "./src/components/*.tsx",
