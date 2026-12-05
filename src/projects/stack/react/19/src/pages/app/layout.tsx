@@ -1,13 +1,17 @@
 import { Outlet } from 'react-router';
-import { Inset, MainSidebar } from '@workspace/shadcn-ui-radix/blocks/sidebar-b';
+import { AppSidebar } from '@workspace/shadcn-ui-radix/blocks/sidebar/app-sidebar.tsx';
+import { SidebarInset, SidebarProvider } from '@workspace/shadcn-ui-radix/components/sidebar';
+import { TooltipProvider } from '@workspace/shadcn-ui-radix/components/tooltip';
 
 export default function MainLayout() {
   return (
-    <div className="flex">
-      <MainSidebar />
-      <Inset>
-        <Outlet />
-      </Inset>
-    </div>
+    <TooltipProvider>
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset>
+          <Outlet />
+        </SidebarInset>
+      </SidebarProvider>
+    </TooltipProvider>
   );
 }

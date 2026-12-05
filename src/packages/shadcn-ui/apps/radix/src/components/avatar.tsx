@@ -1,5 +1,3 @@
-'use client';
-
 import { cn } from 'cn';
 import { Avatar as AvatarPrimitive } from 'radix-ui';
 import * as React from 'react';

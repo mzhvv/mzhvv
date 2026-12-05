@@ -1,10 +1,12 @@
 export default function HomePage() {
   return (
-    <main>
-      <header>
-        <h1>mzhvv</h1>
+    <main className="font-mono text-xs">
+      <header className="p-2">
+        <div className="p-2">
+          <h1>react-19</h1>
+        </div>
       </header>
-      <div>content</div>
+      <div className="p-2">coming soon...</div>
     </main>
   );
 }
