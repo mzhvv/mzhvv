@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "check": "pnpm lint && pnpm typecheck"
+    "check": "pnpm lint && pnpm typecheck",
+    "dev:fullstack": "turbo dev --filter=react-19 --filter=auth-nest"
   },
   "engines": {
     "node": ">=22"
