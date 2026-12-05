@@ -1,4 +1,3 @@
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import {
   ChevronsUpDownIcon,
   HomeIcon,
@@ -7,15 +6,8 @@ import {
   ShieldCheckIcon,
   UsersIcon,
 } from 'lucide-react';
-
-import { useAppSelector } from '@app/hooks';
-import { useSignOut } from '@features/auth-logout/model/use-sign-out';
-import { selectCurrentUser, selectIsAdmin } from '@entities/session';
-import { getInitials } from '@shared/lib/format';
-import {
-  Avatar,
-  AvatarFallback,
-} from '@workspace/shadcn-ui-radix/components/avatar';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Avatar, AvatarFallback } from '@workspace/shadcn-ui-radix/components/avatar';
 import { Badge } from '@workspace/shadcn-ui-radix/components/badge';
 import {
   DropdownMenu,
@@ -44,6 +36,10 @@ import {
   SidebarTrigger,
 } from '@workspace/shadcn-ui-radix/components/sidebar';
 import { TooltipProvider } from '@workspace/shadcn-ui-radix/components/tooltip';
+import { useAppSelector } from '@app/hooks';
+import { selectCurrentUser, selectIsAdmin } from '@entities/session';
+import { useSignOut } from '@features/auth-logout/model/use-sign-out';
+import { getInitials } from '@shared/lib/format';
 
 export default function MainLayout() {
   const user = useAppSelector(selectCurrentUser);
@@ -57,9 +53,7 @@ export default function MainLayout() {
   }
 
   const displayName = user.displayName ?? user.username;
-  const title = location.pathname.startsWith('/dashboard/users')
-    ? 'Пользователи'
-    : 'Дашборд';
+  const title = location.pathname.startsWith('/dashboard/users') ? 'Пользователи' : 'Дашборд';
 
   return (
     <TooltipProvider>
@@ -75,9 +69,7 @@ export default function MainLayout() {
                     </span>
                     <span className="flex min-w-0 flex-col gap-0.5 text-left">
                       <span className="truncate text-sm font-semibold">Auth Demo</span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        React 19 · JWT
-                      </span>
+                      <span className="truncate text-xs text-muted-foreground">React 19 · JWT</span>
                     </span>
                   </Link>
                 </SidebarMenuButton>
