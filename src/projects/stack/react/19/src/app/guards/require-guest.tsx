@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router';
 import { useAppSelector } from '@app/hooks';
-import { selectAuthStatus } from '@entities/session';
+import { selectAuthStatus } from '@entities/auth/session';
 import { FullPageLoader } from '@shared/ui/full-page-loader';
 
 export function RequireGuest({ children }: { children: ReactNode }) {

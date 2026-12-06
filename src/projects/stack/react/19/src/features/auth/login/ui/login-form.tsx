@@ -22,7 +22,7 @@ import {
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
 import { useLoginMutation } from '@app/api';
 import { useAppDispatch } from '@app/hooks';
-import { credentialsReceived } from '@entities/session';
+import { credentialsReceived } from '@entities/auth/session';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { env } from '@shared/config/env';
 import type { DemoAccount } from '@shared/lib/demo-accounts';

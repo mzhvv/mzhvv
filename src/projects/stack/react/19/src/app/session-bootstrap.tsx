@@ -1,7 +1,12 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLazyMeQuery, useRefreshMutation } from '@app/api';
 import { useAppDispatch, useAppSelector } from '@app/hooks';
-import { credentialsReceived, restoreStarted, sessionCleared, userLoaded } from '@entities/session';
+import {
+  credentialsReceived,
+  restoreStarted,
+  sessionCleared,
+  userLoaded,
+} from '@entities/auth/session';
 
 /**
  * Restores the persisted session once per app load:

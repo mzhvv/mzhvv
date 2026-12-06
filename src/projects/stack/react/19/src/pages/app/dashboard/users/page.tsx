@@ -23,7 +23,7 @@ import {
 } from '@workspace/shadcn-ui-radix/components/table';
 import { useGetUsersQuery } from '@app/api';
 import { useAppSelector } from '@app/hooks';
-import { selectIsAdmin } from '@entities/session';
+import { selectIsAdmin } from '@entities/auth/session';
 import { getApiErrorMessage } from '@shared/api/errors';
 import type { AuthUser } from '@shared/api/types';
 import { formatDateTime, getInitials } from '@shared/lib/format';

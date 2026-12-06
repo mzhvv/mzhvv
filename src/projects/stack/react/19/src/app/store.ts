@@ -5,7 +5,7 @@ import {
   credentialsReceived,
   sessionCleared,
   type AuthState,
-} from '@entities/session/model/auth-slice';
+} from '@entities/auth/session/model/auth-slice';
 import { writeStoredSession } from '@shared/lib/storage';
 
 const listenerMiddleware = createListenerMiddleware();

@@ -23,8 +23,8 @@ import {
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
 import { useAppSelector } from '@app/hooks';
-import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@entities/session';
-import { useSignOut } from '@features/auth-logout/model/use-sign-out';
+import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@entities/auth/session';
+import { useSignOut } from '@features/auth/logout/model/use-sign-out';
 import { formatDateTime, formatTime, getInitials } from '@shared/lib/format';
 import { decodeToken, getTokenExpiry } from '@shared/lib/jwt';
 

@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useLogoutMutation } from '@app/api';
 import { useAppDispatch } from '@app/hooks';
-import { sessionCleared } from '@entities/session';
+import { sessionCleared } from '@entities/auth/session';
 
 /** Revokes the backend session and clears local state even if the request fails. */
 export function useSignOut() {
