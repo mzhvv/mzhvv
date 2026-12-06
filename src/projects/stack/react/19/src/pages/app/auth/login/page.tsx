@@ -1,5 +1,3 @@
-import { AuthScreen } from '../auth-screen';
-
-export default function AuthLoginPage() {
-  return <AuthScreen />;
+export default function LoginPage() {
+  return <div>LoginPage</div>;
 }

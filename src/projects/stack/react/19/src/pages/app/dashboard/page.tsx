@@ -28,7 +28,7 @@ import { useSignOut } from '@features/auth/logout/model/use-sign-out';
 import { formatDateTime, formatTime, getInitials } from '@shared/lib/format';
 import { decodeToken, getTokenExpiry } from '@shared/lib/jwt';
 
-export default function HomePage() {
+export default function DashboardPage() {
   const user = useAppSelector(selectCurrentUser);
   const accessToken = useAppSelector(selectAccessToken);
   const isAdmin = useAppSelector(selectIsAdmin);

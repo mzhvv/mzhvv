@@ -1,10 +1,12 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
-import { RequireAuth } from '@app/guards/require-auth';
-import { RequireGuest } from '@app/guards/require-guest';
-import { AuthLoginPage, AuthPage, DashboardPage, HomePage, UsersPage } from '@app/lazy-pages';
+import AuhtLayout from '@pages/auth/layout';
+import LoginPage from '@pages/auth/login/page';
+import QuickLoginPage from '@pages/auth/quick-login/page';
+import SignupPage from '@pages/auth/signup/page';
+import DashboardPage from '@pages/dashboard/page';
+import UsersPage from '@pages/dashboard/users/page';
+import HomePage from '@pages/home/page';
 import MainLayout from '@pages/layout';
-import Main from '@pages/main';
-import { LazyPage } from '@shared/ui/lazy-page';
 
 const routes = [
   {
@@ -14,52 +16,23 @@ const routes = [
         path: '/',
         element: <HomePage />,
       },
+
       {
-        path: 'auth',
-        element: (
-          <RequireGuest>
-            <LazyPage>
-              <AuthPage />
-            </LazyPage>
-          </RequireGuest>
-        ),
+        element: <AuhtLayout />,
+        children: [
+          { path: 'quick-login', element: <QuickLoginPage /> },
+          { path: 'login', element: <LoginPage /> },
+          { path: 'signup', element: <SignupPage /> },
+        ],
       },
+
       {
-        path: 'auth/login',
-        element: (
-          <RequireGuest>
-            <LazyPage>
-              <AuthLoginPage />
-            </LazyPage>
-          </RequireGuest>
-        ),
-      },
-      {
-        path: 'login',
-        element: <Navigate to="/auth/login" replace />,
-      },
-      {
-        element: (
-          <RequireAuth>
-            <Main.Layout />
-          </RequireAuth>
-        ),
+        path: 'dashboard',
+        element: <DashboardPage />,
         children: [
           {
-            path: 'dashboard',
-            element: (
-              <LazyPage>
-                <DashboardPage />
-              </LazyPage>
-            ),
-          },
-          {
-            path: 'dashboard/users',
-            element: (
-              <LazyPage>
-                <UsersPage />
-              </LazyPage>
-            ),
+            path: 'users',
+            element: <UsersPage />,
           },
         ],
       },

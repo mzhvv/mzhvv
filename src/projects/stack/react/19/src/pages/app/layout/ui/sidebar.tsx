@@ -59,9 +59,9 @@ const data = {
       icon: <UserExclamationPointIcon />,
       isActive: true,
       items: [
-        { title: 'Quick Log-in', url: '#' },
-        { title: 'Log-in', url: '#' },
-        { title: 'Sign-up', url: '#' },
+        { title: 'Quick Log-in', url: '/quick-login' },
+        { title: 'Log-in', url: '/login' },
+        { title: 'Sign-up', url: '/signup' },
       ],
     },
     {
