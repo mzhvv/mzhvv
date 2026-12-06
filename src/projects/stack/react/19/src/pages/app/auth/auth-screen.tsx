@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from '@workspace/shadcn-ui-radix/components/card';
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
-import { LoginForm } from '@features/auth/login/ui/login-form';
+import { LoginForm } from '@features/auth/quick-login/ui/login-form';
 import { defaultDemoAccount, demoAccounts } from '@shared/lib/demo-accounts';
 import { AuthShell } from '@widgets/auth-shell/ui/auth-shell';
 import { ProfilePicker } from '@widgets/profile-picker/ui/profile-picker';
