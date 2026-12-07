@@ -55,7 +55,7 @@ const data = {
   navMain: [
     {
       title: 'Authentication',
-      url: '/login',
+      url: '/quick-login',
       icon: <UserExclamationPointIcon />,
       isActive: true,
       items: [
