@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const loginSchema = z.object({
+export const quickLoginSchema = z.object({
   login: z.string().trim().min(1, 'Выберите профиль').max(254, 'Слишком длинный логин'),
   password: z
     .string()
@@ -8,4 +8,4 @@ export const loginSchema = z.object({
     .max(72, 'Пароль не может быть длиннее 72 символов'),
 });
 
-export type LoginFormValues = z.infer<typeof loginSchema>;
+export type LoginFormValues = z.infer<typeof quickLoginSchema>;

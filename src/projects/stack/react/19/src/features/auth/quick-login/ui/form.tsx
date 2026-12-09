@@ -26,13 +26,13 @@ import { credentialsReceived } from '@entities/auth/session';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { env } from '@shared/config/env';
 import type { DemoAccount } from '@shared/lib/demo-accounts';
-import { loginSchema, type LoginFormValues } from '../model/login-schema';
+import { quickLoginSchema, type LoginFormValues } from '../model/schema';
 
 interface LoginFormProps {
   account: DemoAccount;
 }
 
-export function LoginForm({ account }: LoginFormProps) {
+export function QuickLoginForm({ account }: LoginFormProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [login, { isLoading }] = useLoginMutation();
@@ -44,7 +44,7 @@ export function LoginForm({ account }: LoginFormProps) {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(quickLoginSchema),
     defaultValues: {
       login: account.username,
       password: env.demoMode ? account.password : '',

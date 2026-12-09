@@ -58,25 +58,20 @@ VITE_DEMO_MODE=true
 
 ## Маршруты
 
-| Путь               | Доступ                 | Что показывает                              |
-| ------------------ | ---------------------- | ------------------------------------------- |
-| `/`                | публичный              | редирект на `/auth`                         |
-| `/home`            | публичный              | главная страница со ссылками на auth        |
-| `/auth`            | только гость           | карточки профилей + форма                   |
-| `/auth/login`      | только гость           | то же для выбранного `?profile=...`         |
-| `/login`           | публичный              | редирект на `/auth/login`                   |
-| `/dashboard`       | авторизованный         | профиль, состояние сессии, быстрые действия |
-| `/dashboard/users` | авторизованный + ADMIN | read-only таблица пользователей             |
+| Путь               | Доступ         | Что показывает                                  |
+| ------------------ | -------------- | ----------------------------------------------- |
+| `/`                | публичный      | главная страница                                |
+| `/quick-login`     | публичный      | профили + форма; клик по профилю заполняет поля |
+| `/login`           | публичный      | обычная форма логин/пароль                      |
+| `/signup`          | публичный      | регистрация отключена: аккаунты создаются сидом |
+| `/auth`            | публичный      | редирект на `/quick-login`                      |
+| `/auth/login`      | публичный      | редирект на `/quick-login`                      |
+| `/dashboard`       | авторизованный | профиль, состояние сессии, быстрые действия     |
+| `/dashboard/users` | ADMIN          | read-only таблица пользователей                 |
 
-- `/` → `/auth`.
-- `/auth?profile=user1` → `/auth/login?profile=user1`.
-- Клик по карточке подставляет логин/пароль и ведёт на `/auth/login?profile=…`.
-- `/home` не требует токенов, не делает API-запросов и содержит ссылки на `/auth`.
-
-`RequireAuth` показывает загрузку во время восстановления сессии и редиректит на `/auth` без
-токенов. `RequireGuest` не пускает авторизованного пользователя на `/auth` и `/auth/login`,
-отправляя на `/dashboard`. `/dashboard/users` дополнительно проверяет роль и редиректит USER-а
-на `/dashboard`.
+`/quick-login`, `/login` и `/signup` рендерятся внутри общего `AuthLayout`: слева
+информационный блок, справа навигация и форма. `/` и `/dashboard` используют `MainLayout`
+с sidebar.
 
 ## Как работает авторизация
 
@@ -129,27 +124,28 @@ src/
 │   ├── store.ts             # Redux store + persistence listener
 │   ├── hooks.ts             # typed useAppDispatch/useAppSelector
 │   ├── session-bootstrap.tsx
-│   ├── lazy-pages.ts        # route-level code splitting
 │   └── router.tsx
-├── entities/session/        # auth slice + selectors
-├── features/
-│   ├── auth-login/          # zod schema + login form
-│   └── auth-logout/         # useSignOut
-├── widgets/
-│   ├── auth-shell/          # общий каркас auth-экранов
-│   └── profile-picker/      # profile cards
+├── entities/auth/session/   # auth slice + selectors
+├── features/auth/
+│   ├── login/               # обычная форма входа
+│   ├── quick-login/         # вход по выбранному профилю
+│   ├── signup/              # заглушка регистрации
+│   └── logout/              # useSignOut
 ├── pages/app/
+│   ├── auth/
+│   │   ├── layout/          # AuthLayout + AuthShell + ProfilePicker + AuthScreen
+│   │   ├── quick-login/     # карточки профилей + форма
+│   │   ├── login/           # логин/пароль
+│   │   └── signup/          # регистрация отключена
 │   ├── home/                # публичная главная
-│   ├── auth/                # карточки профилей + форма
-│   │   └── login/           # то же для ?profile=...
-│   ├── dashboard/           # защищённый дашборд
+│   ├── dashboard/           # дашборд
 │   │   └── users/           # ADMIN-таблица
-│   └── layout.tsx           # sidebar-shell дашборда
+│   └── layout/              # MainLayout + sidebar
 └── shared/
     ├── api/                 # types + error mapping
     ├── config/env.ts
     ├── lib/                 # storage, jwt decode, format, demo accounts
-    └── ui/                  # full-page loader, lazy page
+    └── ui/                  # brand
 ```
 
 Компоненты shadcn/ui добавлены в общий пакет
@@ -172,9 +168,10 @@ pnpm --filter react-19 build       # production build
 
 Ручной сценарий проверки:
 
-1. `/home` без авторизации — главная открывается, приложение не падает, есть ссылки на auth.
-2. `/` → редирект на `/auth`; нажать User 1/2/Admin (логин/пароль подставятся) → «Войти» → `/dashboard`.
-3. Открыть меню аватара → «Сменить профиль» → снова `/auth`.
-4. `/auth` → Admin → «Войти» → `/dashboard/users`, таблица из 4 аккаунтов.
-5. Перезагрузить `/dashboard` — сессия восстанавливается.
-6. Проверить мобильную ширину (390px) — нет горизонтального скролла.
+1. `/` без авторизации — главная открывается, приложение не падает.
+2. `/quick-login` — нажать User 1/2/Admin (логин/пароль подставятся) → «Войти» → `/dashboard`.
+3. Открыть меню аватара → «Сменить профиль» → снова `/quick-login`.
+4. `/quick-login` → Admin → «Войти» → `/dashboard/users`, таблица из 4 аккаунтов.
+5. `/login` — войти по логину/паролю.
+6. Перезагрузить `/dashboard` — сессия восстанавливается.
+7. Проверить мобильную ширину (390px) — нет горизонтального скролла.

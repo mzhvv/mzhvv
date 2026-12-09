@@ -40,14 +40,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="flex flex-col gap-4">
             <Badge variant="secondary" className="w-fit gap-1.5">
               <SparklesIcon data-icon="inline-start" />
-              demo profiles
+              demo auth
             </Badge>
             <h1 className="max-w-md text-4xl font-semibold tracking-tight text-balance">
-              Вход по профилям
+              Вход в Auth Demo
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               Четыре предсозданных аккаунта с разными ролями. Redux Toolkit хранит сессию, RTK Query
-              обновляет токены, react-hook-form и zod проверяют форму.
+              обновляет токены, react-hook-form и zod проверяют формы.
             </p>
           </div>
 

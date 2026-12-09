@@ -1,31 +1,41 @@
-import { Link, Outlet } from 'react-router';
-import { Button } from '@workspace/shadcn-ui-radix/components/button';
+import { NavLink, Outlet } from 'react-router';
+import { cn } from '@workspace/shadcn-ui-radix/lib/utils';
+import { AuthShell } from './ui/auth-shell';
 
-// import { AuthScreen } from './ui/auth-screen';
+const AUTH_NAV = [
+  { to: 'quick-login', label: 'Quick login' },
+  { to: 'login', label: 'Login' },
+  { to: 'signup', label: 'Sign up' },
+];
 
-const authNav = [{ path: 'quick-login' }, { path: 'login' }, { path: 'signup' }];
-
-export default function AuhtLayout() {
+export default function AuthLayout() {
   return (
-    <div className="flex flex-row">
-      {/* <AuthScreen /> */}
-      <div className="w-[400px]">asd</div>
-      <div className="flex w-[400px] flex-col">
-        <nav>
-          <ul className="flex flex-row rounded-lg border bg-sidebar p-1">
-            {authNav.map((link) => (
-              <Button asChild>
-                <li key={link.path}>
-                  <Link to={link.path}>{link.path}</Link>
-                </li>
-              </Button>
-            ))}
-          </ul>
+    <AuthShell>
+      <div className="flex flex-col gap-6">
+        <nav
+          aria-label="Auth pages"
+          className="grid grid-cols-3 gap-1 rounded-xl border bg-muted/30 p-1"
+        >
+          {AUTH_NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  'rounded-lg px-2 py-2 text-center text-sm font-medium transition-colors',
+                  isActive
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground',
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
-        <div>
-          <Outlet />
-        </div>
+
+        <Outlet />
       </div>
-    </div>
+    </AuthShell>
   );
 }

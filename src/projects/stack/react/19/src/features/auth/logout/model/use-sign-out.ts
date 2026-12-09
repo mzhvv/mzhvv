@@ -20,7 +20,7 @@ export function useSignOut() {
       });
 
     dispatch(sessionCleared());
-    navigate('/auth', { replace: true });
+    navigate('/quick-login', { replace: true });
   }, [dispatch, logout, navigate]);
 
   return { signOut, isPending: isLoading };
