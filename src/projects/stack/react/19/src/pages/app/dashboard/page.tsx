@@ -21,8 +21,8 @@ import {
 } from '@workspace/shadcn-ui-radix/components/card';
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
-import { useSignOut } from '@features/auth/logout/model/use-sign-out';
-import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@features/auth/model';
+import { useSignOut } from '@features/logout/model/use-sign-out';
+import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@entities/session';
 import { UserAvatar } from '@entities/user';
 import { formatDateTime, formatTime } from '@shared/lib/format';
 import { decodeToken, getTokenExpiry } from '@shared/lib/jwt';

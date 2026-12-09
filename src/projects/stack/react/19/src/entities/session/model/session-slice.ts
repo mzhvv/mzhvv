@@ -1,31 +1,30 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { Session } from '@entities/session';
 import { isUser, type User } from '@entities/user';
 import { readStoredSession } from '@shared/lib/storage';
 import type { AuthResponse } from '../api/types';
+import type { Session } from './types';
 
-export type AuthStatus = 'authenticated' | 'anonymous';
+export type SessionStatus = 'idle' | 'restoring' | 'authenticated' | 'anonymous';
 
-export interface AuthState {
+export interface SessionState {
   user: User | null;
   accessToken: Session['accessToken'] | null;
   refreshToken: Session['refreshToken'] | null;
-  status: AuthStatus;
+  status: SessionStatus;
 }
 
 const persisted = readStoredSession();
 const persistedUser = isUser(persisted?.user) ? persisted.user : null;
-const hasStoredSession = Boolean(persisted?.accessToken && persisted.refreshToken && persistedUser);
 
-const initialState: AuthState = {
+const initialState: SessionState = {
   user: persistedUser,
   accessToken: persisted?.accessToken ?? null,
   refreshToken: persisted?.refreshToken ?? null,
-  status: hasStoredSession ? 'authenticated' : 'anonymous',
+  status: 'idle',
 };
 
-const authSlice = createSlice({
-  name: 'auth',
+const sessionSlice = createSlice({
+  name: 'session',
   initialState,
   reducers: {
     credentialsReceived(state, action: PayloadAction<AuthResponse>) {
@@ -33,6 +32,15 @@ const authSlice = createSlice({
       state.accessToken = action.payload.accessToken;
       state.refreshToken = action.payload.refreshToken;
       state.status = 'authenticated';
+    },
+    userLoaded(state, action: PayloadAction<User>) {
+      state.user = action.payload;
+      state.status = 'authenticated';
+    },
+    restoreStarted(state) {
+      if (state.status === 'idle') {
+        state.status = 'restoring';
+      }
     },
     sessionCleared(state) {
       state.user = null;
@@ -43,19 +51,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { credentialsReceived, sessionCleared } = authSlice.actions;
+export const { credentialsReceived, userLoaded, restoreStarted, sessionCleared } =
+  sessionSlice.actions;
 
-export const authReducer = authSlice.reducer;
-
-interface StateWithAuth {
-  auth: AuthState;
-}
-
-export const selectAuth = (state: StateWithAuth): AuthState => state.auth;
-export const selectAuthStatus = (state: StateWithAuth): AuthStatus => state.auth.status;
-export const selectCurrentUser = (state: StateWithAuth): User | null => state.auth.user;
-export const selectAccessToken = (state: StateWithAuth): string | null => state.auth.accessToken;
-export const selectRefreshToken = (state: StateWithAuth): string | null => state.auth.refreshToken;
-export const selectIsAuthenticated = (state: StateWithAuth): boolean =>
-  state.auth.status === 'authenticated' && Boolean(state.auth.accessToken);
-export const selectIsAdmin = (state: StateWithAuth): boolean => state.auth.user?.role === 'ADMIN';
+export const sessionReducer = sessionSlice.reducer;

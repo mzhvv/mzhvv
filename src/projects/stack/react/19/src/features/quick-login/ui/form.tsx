@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleAlertIcon, EyeIcon, EyeOffIcon, LogInIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/shadcn-ui-radix/components/alert';
 import { Button } from '@workspace/shadcn-ui-radix/components/button';
 import {
@@ -20,13 +19,11 @@ import {
   InputGroupInput,
 } from '@workspace/shadcn-ui-radix/components/input-group';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
-import { useLoginMutation } from '@features/auth/api';
-import { credentialsReceived } from '@features/auth/model';
 import type { DemoAccount } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { env } from '@shared/config/env';
-import { useAppDispatch } from '@shared/lib/redux/hooks';
 import { quickLoginSchema, type LoginFormValues } from '../model/schema';
+import { useQuickLogin } from '../model/use-quick-login';
 
 interface QuickLoginFormProps {
   account: DemoAccount;
@@ -39,9 +36,7 @@ export function QuickLoginForm({
   redirectTo = '/dashboard',
   onSuccess,
 }: QuickLoginFormProps) {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const [login, { isLoading }] = useLoginMutation();
+  const { submit, isLoading } = useQuickLogin({ redirectTo, onSuccess });
   const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -61,10 +56,7 @@ export function QuickLoginForm({
     setServerError(null);
 
     try {
-      const result = await login(values).unwrap();
-      dispatch(credentialsReceived(result));
-      onSuccess?.();
-      navigate(redirectTo, { replace: true });
+      await submit(values);
     } catch (error) {
       setServerError(getApiErrorMessage(error));
     }

@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { useLogoutMutation } from '@features/auth/api';
-import { sessionCleared } from '@features/auth/model';
+import { sessionCleared } from '@entities/session';
+import { useLogoutMutation } from '@entities/session/api';
 import { useAppDispatch } from '@shared/lib/redux/hooks';
 
 /** Revokes the backend session and clears local state even if the request fails. */

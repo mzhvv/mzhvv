@@ -91,88 +91,99 @@ VITE_DEMO_MODE=true
                  └─ navigate('/dashboard')
 
 App load
-  └─ auth slice читает сохранённый snapshot
-       ├─ валидные токены + user -> status='authenticated'
-       └─ иначе -> status='anonymous'
-       (никакого /auth/me при старте нет)
+  └─ entities/session/ui/AuthProvider
+       ├─ restoreStarted()
+       ├─ accessToken -> GET /auth/me
+       ├─ иначе refreshToken -> POST /auth/refresh
+       ├─ иначе sessionCleared()
+       └─ пока идёт проверка — FullPageLoader
 
 Any API call
-  └─ baseQueryWithReauth
+  └─ shared/api/base-api
        ├─ add Authorization: Bearer <access>
        ├─ on 401: one refresh for all parallel requests
-       └─ refresh failed -> clear session + guards redirect to /quick-login
+       └─ refresh failed -> sessionCleared + ProtectedRoute -> /quick-login
 ```
 
-- **Redux Store** (`src/app/store/index.ts`) — `auth` slice + RTK Query reducer, плюс listener
-  middleware, который сохраняет/удаляет токены и user snapshot в localStorage.
-- **Auth slice** (`src/features/auth/model/auth-slice.ts`) — `user`, `accessToken`,
-  `refreshToken`, `status` (`authenticated | anonymous`). Статус вычисляется из localStorage
-  синхронно, без bootstrap-запроса.
-- **RTK Query** (`src/features/auth/api`) — `login`, `refresh`, `me`, `logout`; users endpoint —
-  `src/features/users/api`. `baseQueryWithReauth` добавляет Bearer и обновляет токен при 401.
-- **Форма** (`src/features/auth/quick-login`, `src/features/auth/login`) — zod-схема,
-  `zodResolver`, `Field`/`FieldError` из shadcn, ошибки backend-а маппятся в `Alert`.
-- **Переключение профиля** — `useSignOut` вызывает `/auth/logout`, очищает Redux/localStorage и
-  возвращает на `/quick-login`. Если запрос не удался, локальная сессия всё равно очищается.
-- **Хранение** — ключ `auth-nest.session.v2`: токены + snapshot пользователя. Snapshot нужен
-  только для мгновенного UI; backend всё равно валидирует каждый запрос.
+- **Store** (`src/app/store/store.ts`) — собирает `session` slice + RTK Query reducer; сам slice живёт в `entities/session/model`.
+- **Session entity** (`src/entities/session`) — `model/session-slice.ts` (state, actions, selectors),
+  `model/hooks.ts` (`useSession`, `useCurrentUser`, `useIsAuthenticated`), `model/session-persistence.ts`
+  (localStorage), `api/session-api.ts` (`login`, `refresh`, `me`, `logout`).
+- **AuthProvider** (`src/entities/session/ui/AuthProvider`) — восстанавливает и валидирует сессию при
+  старте приложения.
+- **ProtectedRoute** (`src/app/routes/ProtectedRoute.tsx`) — не пускает анонимного пользователя
+  на `/dashboard` и `/dashboard/users`.
+- **Features** — `features/login`, `features/quick-login`, `features/logout`,
+  `features/register`; каждая использует session entity/API.
+- **Shared API** (`src/shared/api/base-api.ts`) — базовый RTK Query клиент, Bearer и refresh.
+- **Хранение** — ключ `auth-nest.session.v2`: токены + snapshot пользователя; при старте
+  AuthProvider сверяет сессию с backend.
 
 ## Структура
 
 ```text
 src/
-├── app/                        # только инициализация приложения
+├── app/
 │   ├── main.tsx
-│   ├── store/index.ts          # store + persistence listener
 │   ├── styles/index.css
-│   ├── providers/index.tsx     # Redux Provider
-│   └── router/
-│       ├── index.tsx
-│       └── guards/             # RequireAuth / RequireGuest
-├── entities/                   # доменные сущности
+│   ├── store/
+│   │   ├── store.ts            # configureStore + rootReducer
+│   │   └── index.ts
+│   ├── providers/index.tsx     # Redux Provider + AuthProvider из entity
+│   ├── routes/
+│   │   └── ProtectedRoute.tsx
+│   └── router.tsx
+├── entities/
 │   ├── user/
 │   │   ├── model/types.ts      # User, UserRole
 │   │   ├── model/demo-accounts.ts
 │   │   └── ui/user-avatar.tsx
-│   └── session/model/types.ts  # Session (access/refresh tokens)
-├── features/                   # использование сущностей
-│   ├── auth/
-│   │   ├── api/                # baseApi + auth endpoints + reauth
-│   │   ├── model/              # auth slice + selectors
-│   │   ├── login/              # обычная форма входа
-│   │   ├── quick-login/        # форма и ProfilePicker
-│   │   ├── signup/             # заглушка регистрации
-│   │   └── logout/             # useSignOut
+│   └── session/
+│       ├── model/
+│       │   ├── session-slice.ts
+│       │   ├── hooks.ts
+│       │   └── session-persistence.ts
+│       ├── api/
+│       │   ├── session-api.ts
+│       │   └── types.ts
+│       ├── ui/
+│       │   └── AuthProvider/index.tsx
+│       └── index.ts
+├── features/
+│   ├── login/                  # форма логин/пароль
+│   ├── quick-login/            # профили + форма
+│   ├── logout/                 # useSignOut
+│   ├── register/               # заглушка регистрации
 │   └── users/api/              # read-only users endpoint
 ├── widgets/
-│   └── auth-dialog/            # диалог: композиция login/quick-login форм
+│   └── auth-dialog/            # композиция login/quick-login
 ├── pages/app/
 │   ├── auth/
 │   │   ├── layout/             # AuthLayout + AuthShell + AuthScreen
-│   │   ├── quick-login/        # карточки профилей + форма
-│   │   ├── login/              # логин/пароль
-│   │   └── signup/             # регистрация отключена
-│   ├── home/                   # публичная главная
+│   │   ├── quick-login/
+│   │   ├── login/
+│   │   └── signup/
+│   ├── home/
 │   ├── dashboard/
-│   │   └── users/              # ADMIN-таблица
+│   │   └── users/
 │   └── layout/                 # MainLayout + sidebar
 └── shared/
-    ├── api/                    # error mapping
+    ├── api/
+    │   ├── base-api.ts         # fetchBaseQuery + refresh
+    │   └── errors.ts
     ├── config/env.ts
     ├── lib/
-    │   ├── redux/hooks.ts      # typed useAppDispatch/useAppSelector
+    │   ├── redux/hooks.ts      # typed hooks, type-only import app/store
     │   ├── storage.ts
     │   ├── jwt.ts
     │   └── format.ts
-    └── ui/                     # brand
+    └── ui/
 ```
 
-`entities` — что такое `User` и `Session` (типы, демо-данные, аватар).
-`features` — что с ними делают: вход, выход, запросы, хранение auth-состояния.
-`app` не содержит API, guard-ов и auth-состояния: только вход, провайдеры, store и роутер.
-Typed Redux hooks лежат в `shared/lib/redux`, чтобы features не импортировали `app`.
-Импорт типов store в hooks — type-only, в runtime-графе зависимости нет.
-Диалог входа — в `widgets`, потому что он компонует несколько feature-форм.
+`entities` — доменные сущности и их модель/API.
+`features` — пользовательские действия (login, quick-login, logout, register).
+`widgets` — композиция фич; `pages` — экраны; `app` — провайдеры, роутер, защита роутов.
+`shared` — базовый API-клиент, typed hooks и утилиты.
 
 ## Проверки
 

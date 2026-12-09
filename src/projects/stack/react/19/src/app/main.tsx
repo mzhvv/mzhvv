@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-router';
 import '@shared/lib/fonts';
 import { Providers } from './providers';
 import { router } from './router';
-import './styles/index.css';
+import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

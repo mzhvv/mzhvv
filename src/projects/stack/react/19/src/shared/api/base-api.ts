@@ -6,22 +6,22 @@ import {
   type FetchArgs,
   type FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react';
+import type { AuthResponse } from '@entities/session/api/types';
 import {
   credentialsReceived,
   sessionCleared,
-  type AuthState,
-} from '@features/auth/model/auth-slice';
+  type SessionState,
+} from '@entities/session/model/session-slice';
 import { env } from '@shared/config/env';
-import type { AuthResponse } from './types';
 
-interface StateWithAuth {
-  auth: AuthState;
+interface StateWithSession {
+  session: SessionState;
 }
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: env.apiUrl,
   prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as StateWithAuth).auth.accessToken;
+    const token = (getState() as StateWithSession).session.accessToken;
 
     if (token) {
       headers.set('authorization', `Bearer ${token}`);
@@ -43,7 +43,7 @@ async function refreshTokens(
 ): Promise<boolean> {
   if (!refreshPromise) {
     refreshPromise = (async () => {
-      const refreshToken = (api.getState() as StateWithAuth).auth.refreshToken;
+      const refreshToken = (api.getState() as StateWithSession).session.refreshToken;
 
       if (!refreshToken) {
         return false;

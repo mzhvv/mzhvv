@@ -1,7 +1,8 @@
-export { baseApi } from './base-api';
 export {
+  sessionApi,
   useLazyMeQuery,
   useLoginMutation,
   useLogoutMutation,
   useRefreshMutation,
-} from './auth-api';
+} from './session-api';
+export type { AuthResponse, LoginPayload, RefreshPayload } from './types';

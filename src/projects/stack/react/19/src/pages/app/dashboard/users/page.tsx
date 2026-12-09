@@ -20,8 +20,8 @@ import {
   TableHeader,
   TableRow,
 } from '@workspace/shadcn-ui-radix/components/table';
-import { selectIsAdmin } from '@features/auth/model';
 import { useGetUsersQuery } from '@features/users/api';
+import { selectIsAdmin } from '@entities/session';
 import { UserAvatar, type User } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { formatDateTime } from '@shared/lib/format';

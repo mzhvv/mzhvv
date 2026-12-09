@@ -14,9 +14,9 @@ import {
   TabsList,
   TabsTrigger,
 } from '@workspace/shadcn-ui-radix/components/tabs';
-import { LoginForm } from '@features/auth/login/ui/form';
-import { QuickLoginForm } from '@features/auth/quick-login/ui/form';
-import { ProfilePicker } from '@features/auth/quick-login/ui/profile-picker';
+import { LoginForm } from '@features/login/ui/form';
+import { QuickLoginForm } from '@features/quick-login/ui/form';
+import { ProfilePicker } from '@features/quick-login/ui/profile-picker';
 import { defaultDemoAccount, demoAccounts } from '@entities/user';
 
 const AUTH_ROUTES = ['/quick-login', '/login', '/signup', '/auth'];

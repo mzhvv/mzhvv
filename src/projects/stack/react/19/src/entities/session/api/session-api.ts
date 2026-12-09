@@ -1,8 +1,8 @@
-import { baseApi } from '@features/auth/api/base-api';
 import type { User } from '@entities/user';
+import { baseApi } from '@shared/api/base-api';
 import type { AuthResponse, LoginPayload, RefreshPayload } from './types';
 
-export const authApi = baseApi.injectEndpoints({
+export const sessionApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     login: builder.mutation<AuthResponse, LoginPayload>({
       query: (body) => ({
@@ -32,4 +32,5 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useLoginMutation, useRefreshMutation, useLazyMeQuery, useLogoutMutation } = authApi;
+export const { useLoginMutation, useRefreshMutation, useLazyMeQuery, useLogoutMutation } =
+  sessionApi;

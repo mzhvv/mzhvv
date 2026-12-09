@@ -4,6 +4,7 @@ import {
   LogInIcon,
   LogOutIcon,
   UserExclamationPointIcon,
+  UserIcon,
   UserLockIcon,
 } from 'lucide-react';
 import * as React from 'react';
@@ -41,8 +42,8 @@ import {
   useSidebar,
 } from '@workspace/shadcn-ui-radix/components/sidebar';
 import { AuthDialog } from '@widgets/auth-dialog';
-import { useSignOut } from '@features/auth/logout/model/use-sign-out';
-import { selectCurrentUser } from '@features/auth/model';
+import { useSignOut } from '@features/logout/model/use-sign-out';
+import { selectCurrentUser } from '@entities/session';
 import { UserAvatar, type User } from '@entities/user';
 import { useAppSelector } from '@shared/lib/redux/hooks';
 
@@ -59,10 +60,16 @@ const data = {
         { title: 'Sign-up', url: '/signup' },
       ],
     },
+    // имеет доступ каждый но, что то менять может только админ!
     {
-      title: 'Dashboard',
+      title: 'Dashboard (user read-only)',
       url: '/dashboard',
       icon: <UserLockIcon />,
+    },
+    {
+      title: 'Profile',
+      url: '/profile',
+      icon: <UserIcon />,
     },
   ],
 };
