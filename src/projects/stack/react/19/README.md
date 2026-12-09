@@ -73,91 +73,106 @@ VITE_DEMO_MODE=true
 информационный блок, справа навигация и форма. `/` и `/dashboard` используют `MainLayout`
 с sidebar.
 
+В футере sidebar для гостя показывается кнопка «Войти». Она открывает диалог с вкладками
+**Quick login** и **Login**, ссылкой на регистрацию и возвратом на тот URL, с которого диалог
+открыли (pathname + search + hash). После успешного входа диалог закрывается и происходит
+переход на callback URL.
+
 ## Как работает авторизация
 
 ```text
-/
-  └─ redirect -> /auth
-
-/auth
+/quick-login
   ├─ ProfilePicker (user1..3 + admin)
-  │    └─ click -> /auth/login?profile=<user>, fields prefilled
-  └─ LoginForm (react-hook-form + zod)
+  │    └─ click -> /quick-login?profile=<user>, fields prefilled
+  └─ QuickLoginForm (react-hook-form + zod)
        └─ POST /api/v1/auth/login
             └─ Redux: credentialsReceived(tokens, user)
-                 ├─ localStorage: accessToken + refreshToken (versioned key)
+                 ├─ localStorage: accessToken + refreshToken + user snapshot
                  └─ navigate('/dashboard')
 
 App load
-  └─ SessionBootstrap
-       ├─ accessToken -> GET /auth/me
-       ├─ 401 -> POST /auth/refresh (single-flight) -> retry original request
-       └─ no tokens -> sessionCleared()
+  └─ auth slice читает сохранённый snapshot
+       ├─ валидные токены + user -> status='authenticated'
+       └─ иначе -> status='anonymous'
+       (никакого /auth/me при старте нет)
 
 Any API call
   └─ baseQueryWithReauth
        ├─ add Authorization: Bearer <access>
        ├─ on 401: one refresh for all parallel requests
-       └─ refresh failed -> clear session + redirect via guards
+       └─ refresh failed -> clear session + guards redirect to /quick-login
 ```
 
-- **Redux Store** (`src/app/store.ts`) — `auth` slice + RTK Query reducer, плюс listener middleware,
-  который сохраняет/удаляет токены в localStorage.
-- **Auth slice** (`src/entities/session/model/auth-slice.ts`) — `user`, `accessToken`,
-  `refreshToken`, `status` (`idle | restoring | authenticated | anonymous`).
-- **RTK Query** (`src/app/api`) — `login`, `refresh`, `me`, `logout`, `getUsers`.
-  `baseQueryWithReauth` добавляет Bearer и обновляет токен при 401.
-- **Форма** (`src/features/auth-login`) — zod-схема, `zodResolver`, `Field`/`FieldError` из
-  shadcn, ошибки backend-а маппятся в человекочитаемый `Alert`.
+- **Redux Store** (`src/app/store/index.ts`) — `auth` slice + RTK Query reducer, плюс listener
+  middleware, который сохраняет/удаляет токены и user snapshot в localStorage.
+- **Auth slice** (`src/features/auth/model/auth-slice.ts`) — `user`, `accessToken`,
+  `refreshToken`, `status` (`authenticated | anonymous`). Статус вычисляется из localStorage
+  синхронно, без bootstrap-запроса.
+- **RTK Query** (`src/features/auth/api`) — `login`, `refresh`, `me`, `logout`; users endpoint —
+  `src/features/users/api`. `baseQueryWithReauth` добавляет Bearer и обновляет токен при 401.
+- **Форма** (`src/features/auth/quick-login`, `src/features/auth/login`) — zod-схема,
+  `zodResolver`, `Field`/`FieldError` из shadcn, ошибки backend-а маппятся в `Alert`.
 - **Переключение профиля** — `useSignOut` вызывает `/auth/logout`, очищает Redux/localStorage и
-  возвращает на `/auth`. Если запрос не удался, локальная сессия всё равно очищается.
-- **Хранение** — только два токена, ключ `auth-nest.session.v1`; профиль всегда перезапрашивается
-  через `/auth/me`, поэтому старые данные пользователя не залипают.
+  возвращает на `/quick-login`. Если запрос не удался, локальная сессия всё равно очищается.
+- **Хранение** — ключ `auth-nest.session.v2`: токены + snapshot пользователя. Snapshot нужен
+  только для мгновенного UI; backend всё равно валидирует каждый запрос.
 
 ## Структура
 
 ```text
 src/
-├── app/
-│   ├── api/                 # baseApi + auth/users endpoints + reauth
-│   ├── guards/              # RequireAuth / RequireGuest
-│   ├── store.ts             # Redux store + persistence listener
-│   ├── hooks.ts             # typed useAppDispatch/useAppSelector
-│   ├── session-bootstrap.tsx
-│   └── router.tsx
-├── entities/auth/session/   # auth slice + selectors
-├── features/auth/
-│   ├── login/               # обычная форма входа
-│   ├── quick-login/         # вход по выбранному профилю
-│   ├── signup/              # заглушка регистрации
-│   └── logout/              # useSignOut
+├── app/                        # только инициализация приложения
+│   ├── main.tsx
+│   ├── store/index.ts          # store + persistence listener
+│   ├── styles/index.css
+│   ├── providers/index.tsx     # Redux Provider
+│   └── router/
+│       ├── index.tsx
+│       └── guards/             # RequireAuth / RequireGuest
+├── entities/                   # доменные сущности
+│   ├── user/
+│   │   ├── model/types.ts      # User, UserRole
+│   │   ├── model/demo-accounts.ts
+│   │   └── ui/user-avatar.tsx
+│   └── session/model/types.ts  # Session (access/refresh tokens)
+├── features/                   # использование сущностей
+│   ├── auth/
+│   │   ├── api/                # baseApi + auth endpoints + reauth
+│   │   ├── model/              # auth slice + selectors
+│   │   ├── login/              # обычная форма входа
+│   │   ├── quick-login/        # форма и ProfilePicker
+│   │   ├── signup/             # заглушка регистрации
+│   │   └── logout/             # useSignOut
+│   └── users/api/              # read-only users endpoint
+├── widgets/
+│   └── auth-dialog/            # диалог: композиция login/quick-login форм
 ├── pages/app/
 │   ├── auth/
-│   │   ├── layout/          # AuthLayout + AuthShell + ProfilePicker + AuthScreen
-│   │   ├── quick-login/     # карточки профилей + форма
-│   │   ├── login/           # логин/пароль
-│   │   └── signup/          # регистрация отключена
-│   ├── home/                # публичная главная
-│   ├── dashboard/           # дашборд
-│   │   └── users/           # ADMIN-таблица
-│   └── layout/              # MainLayout + sidebar
+│   │   ├── layout/             # AuthLayout + AuthShell + AuthScreen
+│   │   ├── quick-login/        # карточки профилей + форма
+│   │   ├── login/              # логин/пароль
+│   │   └── signup/             # регистрация отключена
+│   ├── home/                   # публичная главная
+│   ├── dashboard/
+│   │   └── users/              # ADMIN-таблица
+│   └── layout/                 # MainLayout + sidebar
 └── shared/
-    ├── api/                 # types + error mapping
+    ├── api/                    # error mapping
     ├── config/env.ts
-    ├── lib/                 # storage, jwt decode, format, demo accounts
-    └── ui/                  # brand
+    ├── lib/
+    │   ├── redux/hooks.ts      # typed useAppDispatch/useAppSelector
+    │   ├── storage.ts
+    │   ├── jwt.ts
+    │   └── format.ts
+    └── ui/                     # brand
 ```
 
-Компоненты shadcn/ui добавлены в общий пакет
-[`@workspace/shadcn-ui-radix`](../../../../packages/shadcn-ui/apps/radix): `card`, `input`,
-`label`, `field`, `avatar`, `badge`, `alert`, `separator`, `skeleton`, `spinner`, `table`,
-`dropdown-menu`, `radio-group`, `input-group`, `sidebar`, `sheet`, `tooltip`. Импорт — через
-`@workspace/shadcn-ui-radix/components/<name>`.
-
-`components.json` пакета использует package-aliases
-(`@workspace/shadcn-ui-radix/components`, `.../hooks`, `.../lib/utils`), поэтому новые компоненты
-shadcn генерируют импорты, которые Vite резолвит через `exports` пакета. Для хуков добавлен
-экспорт `./hooks/*`.
+`entities` — что такое `User` и `Session` (типы, демо-данные, аватар).
+`features` — что с ними делают: вход, выход, запросы, хранение auth-состояния.
+`app` не содержит API, guard-ов и auth-состояния: только вход, провайдеры, store и роутер.
+Typed Redux hooks лежат в `shared/lib/redux`, чтобы features не импортировали `app`.
+Импорт типов store в hooks — type-only, в runtime-графе зависимости нет.
+Диалог входа — в `widgets`, потому что он компонует несколько feature-форм.
 
 ## Проверки
 
@@ -173,5 +188,6 @@ pnpm --filter react-19 build       # production build
 3. Открыть меню аватара → «Сменить профиль» → снова `/quick-login`.
 4. `/quick-login` → Admin → «Войти» → `/dashboard/users`, таблица из 4 аккаунтов.
 5. `/login` — войти по логину/паролю.
-6. Перезагрузить `/dashboard` — сессия восстанавливается.
-7. Проверить мобильную ширину (390px) — нет горизонтального скролла.
+6. Выйти → в футере sidebar «Войти» → диалог → вход → вернуться на исходный URL.
+7. Перезагрузить `/dashboard` — сессия восстанавливается из localStorage без запроса `/auth/me`.
+8. Проверить мобильную ширину (390px) — нет горизонтального скролла.

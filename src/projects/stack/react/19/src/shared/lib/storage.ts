@@ -1,10 +1,15 @@
 export interface StoredSession {
   accessToken: string;
   refreshToken: string;
+  /**
+   * Snapshot for instant UI on reload. It is treated as untrusted data and
+   * validated by the auth feature; the backend still validates every request.
+   */
+  user: unknown;
 }
 
 /** Versioned key: bump the suffix if the persisted shape changes. */
-const STORAGE_KEY = 'auth-nest.session.v1';
+const STORAGE_KEY = 'auth-nest.session.v2';
 
 function isStoredSession(value: unknown): value is StoredSession {
   if (!value || typeof value !== 'object') {
@@ -17,11 +22,11 @@ function isStoredSession(value: unknown): value is StoredSession {
     typeof candidate.accessToken === 'string' &&
     candidate.accessToken.length > 0 &&
     typeof candidate.refreshToken === 'string' &&
-    candidate.refreshToken.length > 0
+    candidate.refreshToken.length > 0 &&
+    candidate.user !== undefined
   );
 }
 
-/** Only the two tokens are persisted; the user profile is always re-fetched. */
 export function readStoredSession(): StoredSession | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);

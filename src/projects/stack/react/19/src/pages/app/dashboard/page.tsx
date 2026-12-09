@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/shadcn-ui-radix/components/alert';
-import { Avatar, AvatarFallback } from '@workspace/shadcn-ui-radix/components/avatar';
 import { Badge } from '@workspace/shadcn-ui-radix/components/badge';
 import { Button } from '@workspace/shadcn-ui-radix/components/button';
 import {
@@ -22,11 +21,12 @@ import {
 } from '@workspace/shadcn-ui-radix/components/card';
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
-import { useAppSelector } from '@app/hooks';
-import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@entities/auth/session';
 import { useSignOut } from '@features/auth/logout/model/use-sign-out';
-import { formatDateTime, formatTime, getInitials } from '@shared/lib/format';
+import { selectAccessToken, selectCurrentUser, selectIsAdmin } from '@features/auth/model';
+import { UserAvatar } from '@entities/user';
+import { formatDateTime, formatTime } from '@shared/lib/format';
 import { decodeToken, getTokenExpiry } from '@shared/lib/jwt';
+import { useAppSelector } from '@shared/lib/redux/hooks';
 
 export default function DashboardPage() {
   const user = useAppSelector(selectCurrentUser);
@@ -68,9 +68,7 @@ export default function DashboardPage() {
 
           <CardContent className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <Avatar className="size-12">
-                <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
-              </Avatar>
+              <UserAvatar user={user} className="size-12" />
               <div className="flex min-w-0 flex-col">
                 <span className="truncate font-medium">{displayName}</span>
                 <span className="truncate text-sm text-muted-foreground">@{user.username}</span>

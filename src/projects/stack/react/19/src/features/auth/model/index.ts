@@ -1,1 +1,1 @@
-export * from './model/auth-slice';
+export * from './auth-slice';

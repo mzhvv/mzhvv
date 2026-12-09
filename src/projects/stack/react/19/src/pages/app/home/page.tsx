@@ -23,9 +23,8 @@ export default function HomePage() {
 //   CardHeader,
 //   CardTitle,
 // } from '@workspace/shadcn-ui-radix/components/card';
-// import { useAppSelector } from '@app/hooks';
-// import { selectAuthStatus } from '@entities/session';
-// import { demoAccounts } from '@shared/lib/demo-accounts';
+// import { useAppSelector } from '@shared/lib/redux/hooks';
+// import { demoAccounts } from '@entities/user';
 // import { Brand } from '@shared/ui/brand';
 
 // const FEATURES = [

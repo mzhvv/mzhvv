@@ -1,11 +1,11 @@
 import { configureStore, createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
-import { baseApi } from '@app/api/base-api';
+import { baseApi } from '@features/auth/api/base-api';
 import {
   authReducer,
   credentialsReceived,
   sessionCleared,
   type AuthState,
-} from '@entities/auth/session/model/auth-slice';
+} from '@features/auth/model/auth-slice';
 import { writeStoredSession } from '@shared/lib/storage';
 
 const listenerMiddleware = createListenerMiddleware();
@@ -17,10 +17,10 @@ interface StateWithAuth {
 listenerMiddleware.startListening({
   matcher: isAnyOf(credentialsReceived, sessionCleared),
   effect: (_action, api) => {
-    const { accessToken, refreshToken } = (api.getState() as StateWithAuth).auth;
+    const { accessToken, refreshToken, user } = (api.getState() as StateWithAuth).auth;
 
-    if (accessToken && refreshToken) {
-      writeStoredSession({ accessToken, refreshToken });
+    if (accessToken && refreshToken && user) {
+      writeStoredSession({ accessToken, refreshToken, user });
       return;
     }
 

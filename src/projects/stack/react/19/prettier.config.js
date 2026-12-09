@@ -11,7 +11,7 @@ import {
 /** @type {import("prettier-plugin-tailwindcss").PluginOptions} */
 const prettierPluginTailwindOptions = {
   ...prettierPluginTailwindOptionsDefault,
-  tailwindStylesheet: 'src/app/index.css',
+  tailwindStylesheet: 'src/app/styles/index.css',
 };
 
 /** @type {import("prettier").Config} */

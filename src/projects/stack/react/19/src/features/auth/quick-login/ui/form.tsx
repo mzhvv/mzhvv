@@ -20,19 +20,25 @@ import {
   InputGroupInput,
 } from '@workspace/shadcn-ui-radix/components/input-group';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
-import { useLoginMutation } from '@app/api';
-import { useAppDispatch } from '@app/hooks';
-import { credentialsReceived } from '@entities/auth/session';
+import { useLoginMutation } from '@features/auth/api';
+import { credentialsReceived } from '@features/auth/model';
+import type { DemoAccount } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { env } from '@shared/config/env';
-import type { DemoAccount } from '@shared/lib/demo-accounts';
+import { useAppDispatch } from '@shared/lib/redux/hooks';
 import { quickLoginSchema, type LoginFormValues } from '../model/schema';
 
-interface LoginFormProps {
+interface QuickLoginFormProps {
   account: DemoAccount;
+  redirectTo?: string;
+  onSuccess?: () => void;
 }
 
-export function QuickLoginForm({ account }: LoginFormProps) {
+export function QuickLoginForm({
+  account,
+  redirectTo = '/dashboard',
+  onSuccess,
+}: QuickLoginFormProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [login, { isLoading }] = useLoginMutation();
@@ -57,7 +63,8 @@ export function QuickLoginForm({ account }: LoginFormProps) {
     try {
       const result = await login(values).unwrap();
       dispatch(credentialsReceived(result));
-      navigate('/dashboard', { replace: true });
+      onSuccess?.();
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       setServerError(getApiErrorMessage(error));
     }

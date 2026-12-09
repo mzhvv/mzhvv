@@ -5,4 +5,3 @@ export {
   useLogoutMutation,
   useRefreshMutation,
 } from './auth-api';
-export { useGetUsersQuery } from './users-api';

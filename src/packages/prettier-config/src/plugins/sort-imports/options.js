@@ -9,11 +9,11 @@ export default {
     '^@workspace/(.*)$',
 
     '^@app/(.*)$',
-    '^@entities/(.*)$',
-    '^@features/(.*)$',
     '^@pages/(.*)$',
-    '^@shared/(.*)$',
     '^@widgets/(.*)$',
+    '^@features/(.*)$',
+    '^@entities/(.*)$',
+    '^@shared/(.*)$',
     '^@/(.*)$',
 
     String.raw`^[./](?!.*\.css$)`,

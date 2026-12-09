@@ -1,5 +1,6 @@
-import { baseApi } from '@app/api/base-api';
-import type { AuthResponse, AuthUser, LoginPayload, RefreshPayload } from '@shared/api/types';
+import { baseApi } from '@features/auth/api/base-api';
+import type { User } from '@entities/user';
+import type { AuthResponse, LoginPayload, RefreshPayload } from './types';
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -17,7 +18,7 @@ export const authApi = baseApi.injectEndpoints({
         body,
       }),
     }),
-    me: builder.query<AuthUser, void>({
+    me: builder.query<User, void>({
       query: () => '/auth/me',
       providesTags: ['Me'],
     }),

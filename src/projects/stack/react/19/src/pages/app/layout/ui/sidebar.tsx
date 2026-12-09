@@ -1,19 +1,14 @@
-// #region import
-
 import {
-  BadgeCheckIcon,
-  BellIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
-  CreditCardIcon,
+  LogInIcon,
   LogOutIcon,
-  SparklesIcon,
   UserExclamationPointIcon,
   UserLockIcon,
 } from 'lucide-react';
 import * as React from 'react';
-import { Link } from 'react-router';
-import { Avatar, AvatarFallback, AvatarImage } from '@workspace/shadcn-ui-radix/components/avatar';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import {
   Collapsible,
   CollapsibleContent,
@@ -45,13 +40,13 @@ import {
   SidebarRail,
   useSidebar,
 } from '@workspace/shadcn-ui-radix/components/sidebar';
-
-// #endregion
-
-// #region data
+import { AuthDialog } from '@widgets/auth-dialog';
+import { useSignOut } from '@features/auth/logout/model/use-sign-out';
+import { selectCurrentUser } from '@features/auth/model';
+import { UserAvatar, type User } from '@entities/user';
+import { useAppSelector } from '@shared/lib/redux/hooks';
 
 const data = {
-  user: { name: 'shadcn', email: 'm@example.com', avatar: '/avatars/shadcn.jpg' },
   navMain: [
     {
       title: 'Authentication',
@@ -72,10 +67,6 @@ const data = {
   ],
 };
 
-// #endregion
-
-// #region ui
-
 type NavMainProps = {
   items: {
     title: string;
@@ -88,6 +79,7 @@ type NavMainProps = {
     }[];
   }[];
 };
+
 export const NavMain = ({ items }: NavMainProps) => {
   return (
     <SidebarGroup>
@@ -101,7 +93,6 @@ export const NavMain = ({ items }: NavMainProps) => {
             className="group/collapsible"
           >
             <SidebarMenuItem>
-              {/* 1. Основная кнопка навигации (занимает всю ширину) */}
               <SidebarMenuButton asChild tooltip={item.title}>
                 <Link to={item.url}>
                   {item.icon}
@@ -109,7 +100,6 @@ export const NavMain = ({ items }: NavMainProps) => {
                 </Link>
               </SidebarMenuButton>
 
-              {/* 2. Кнопка-стрелочка (абсолютно позиционирована справа) */}
               {item.items ? (
                 <CollapsibleTrigger asChild>
                   <SidebarMenuAction className="data-[state=open]:rotate-90">
@@ -119,7 +109,6 @@ export const NavMain = ({ items }: NavMainProps) => {
                 </CollapsibleTrigger>
               ) : null}
 
-              {/* 3. Само подменю */}
               <CollapsibleContent>
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
@@ -141,15 +130,15 @@ export const NavMain = ({ items }: NavMainProps) => {
   );
 };
 
-type NavUserProps = {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
-};
-export function NavUser({ user }: NavUserProps) {
+interface NavUserProps {
+  user: User;
+  isPending: boolean;
+  onSignOut: () => void;
+}
+
+export function NavUser({ user, isPending, onSignOut }: NavUserProps) {
   const { isMobile } = useSidebar();
+  const displayName = user.displayName ?? user.username;
 
   return (
     <SidebarMenu>
@@ -158,64 +147,50 @@ export function NavUser({ user }: NavUserProps) {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
+              tooltip={displayName}
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-              </Avatar>
+              <UserAvatar user={user} className="h-8 w-8 rounded-lg" />
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
+                <span className="truncate font-medium">{displayName}</span>
+                <span className="truncate text-xs text-muted-foreground">{user.email}</span>
               </div>
               <ChevronsUpDownIcon className="ml-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-fit"
+            className="w-60"
             side={isMobile ? 'bottom' : 'right'}
             align="end"
             sideOffset={4}
           >
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
-                </Avatar>
+                <UserAvatar user={user} className="h-8 w-8 rounded-lg" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate font-medium">{displayName}</span>
+                  <span className="truncate text-xs text-muted-foreground">{user.email}</span>
                 </div>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <SparklesIcon />
-                Upgrade to Pro
+              <DropdownMenuItem asChild>
+                <Link to="/dashboard">Дашборд</Link>
               </DropdownMenuItem>
+              {user.role === 'ADMIN' ? (
+                <DropdownMenuItem asChild>
+                  <Link to="/dashboard/users">Пользователи</Link>
+                </DropdownMenuItem>
+              ) : null}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheckIcon />
-                Account
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCardIcon />
-                Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <BellIcon />
-                Notifications
+              <DropdownMenuItem variant="destructive" disabled={isPending} onSelect={onSignOut}>
+                <LogOutIcon />
+                Выйти
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOutIcon />
-              Log out
-            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
@@ -223,36 +198,73 @@ export function NavUser({ user }: NavUserProps) {
   );
 }
 
-// #endregion
+function GuestUser({ onLogin }: { onLogin: () => void }) {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton size="lg" tooltip="Войти" onClick={onLogin}>
+          <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-accent text-sidebar-accent-foreground [&_svg]:size-4">
+            <LogInIcon />
+          </span>
+          <span className="grid flex-1 text-left text-sm leading-tight">
+            <span className="truncate font-medium">Войти</span>
+            <span className="truncate text-xs text-muted-foreground">Quick login или пароль</span>
+          </span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
 
 export function MainSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const user = useAppSelector(selectCurrentUser);
+  const { signOut, isPending } = useSignOut();
+  const location = useLocation();
+  const [authOpen, setAuthOpen] = useState(false);
+
+  const callbackUrl = `${location.pathname}${location.search}${location.hash}`;
+
   return (
-    <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-              <Link to="/">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
-                  R19
-                </div>
-                <span className="font-medium">react-19</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
-        <NavMain items={data.navMain} />
-      </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={data.user} />
-      </SidebarFooter>
-      <SidebarRail />
-    </Sidebar>
+    <>
+      <Sidebar collapsible="icon" {...props}>
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                size="lg"
+                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              >
+                <Link to="/">
+                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
+                    R19
+                  </div>
+                  <span className="font-medium">react-19</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
+          <NavMain items={data.navMain} />
+        </SidebarContent>
+        <SidebarFooter>
+          {user ? (
+            <NavUser
+              user={user}
+              isPending={isPending}
+              onSignOut={() => {
+                void signOut();
+              }}
+            />
+          ) : (
+            <GuestUser onLogin={() => setAuthOpen(true)} />
+          )}
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} callbackUrl={callbackUrl} />
+    </>
   );
 }

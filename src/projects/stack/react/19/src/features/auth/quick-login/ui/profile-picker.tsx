@@ -3,7 +3,7 @@ import { Badge } from '@workspace/shadcn-ui-radix/components/badge';
 import { Label } from '@workspace/shadcn-ui-radix/components/label';
 import { RadioGroup, RadioGroupItem } from '@workspace/shadcn-ui-radix/components/radio-group';
 import { cn } from '@workspace/shadcn-ui-radix/lib/utils';
-import { demoAccounts } from '@shared/lib/demo-accounts';
+import { demoAccounts } from '@entities/user';
 
 interface ProfilePickerProps {
   value: string;

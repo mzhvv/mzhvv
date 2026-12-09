@@ -20,14 +20,19 @@ import {
   InputGroupInput,
 } from '@workspace/shadcn-ui-radix/components/input-group';
 import { Spinner } from '@workspace/shadcn-ui-radix/components/spinner';
-import { useLoginMutation } from '@app/api';
-import { useAppDispatch } from '@app/hooks';
-import { credentialsReceived } from '@entities/auth/session';
+import { useLoginMutation } from '@features/auth/api';
+import { credentialsReceived } from '@features/auth/model';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { env } from '@shared/config/env';
+import { useAppDispatch } from '@shared/lib/redux/hooks';
 import { loginFormSchema, type LoginFormValues } from '../model/schema';
 
-export function LoginForm() {
+interface LoginFormProps {
+  redirectTo?: string;
+  onSuccess?: () => void;
+}
+
+export function LoginForm({ redirectTo = '/dashboard', onSuccess }: LoginFormProps) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [login, { isLoading }] = useLoginMutation();
@@ -49,7 +54,8 @@ export function LoginForm() {
     try {
       const result = await login(values).unwrap();
       dispatch(credentialsReceived(result));
-      navigate('/dashboard', { replace: true });
+      onSuccess?.();
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       setServerError(getApiErrorMessage(error));
     }

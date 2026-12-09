@@ -10,9 +10,9 @@ import {
   credentialsReceived,
   sessionCleared,
   type AuthState,
-} from '@entities/auth/session/model/auth-slice';
-import type { AuthResponse } from '@shared/api/types';
+} from '@features/auth/model/auth-slice';
 import { env } from '@shared/config/env';
+import type { AuthResponse } from './types';
 
 interface StateWithAuth {
   auth: AuthState;

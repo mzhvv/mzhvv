@@ -1,7 +1,6 @@
 import { CircleAlertIcon, RefreshCwIcon, UsersIcon } from 'lucide-react';
 import { Navigate } from 'react-router';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/shadcn-ui-radix/components/alert';
-import { Avatar, AvatarFallback } from '@workspace/shadcn-ui-radix/components/avatar';
 import { Badge } from '@workspace/shadcn-ui-radix/components/badge';
 import { Button } from '@workspace/shadcn-ui-radix/components/button';
 import {
@@ -21,12 +20,12 @@ import {
   TableHeader,
   TableRow,
 } from '@workspace/shadcn-ui-radix/components/table';
-import { useGetUsersQuery } from '@app/api';
-import { useAppSelector } from '@app/hooks';
-import { selectIsAdmin } from '@entities/auth/session';
+import { selectIsAdmin } from '@features/auth/model';
+import { useGetUsersQuery } from '@features/users/api';
+import { UserAvatar, type User } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
-import type { AuthUser } from '@shared/api/types';
-import { formatDateTime, getInitials } from '@shared/lib/format';
+import { formatDateTime } from '@shared/lib/format';
+import { useAppSelector } from '@shared/lib/redux/hooks';
 
 export default function UsersPage() {
   const isAdmin = useAppSelector(selectIsAdmin);
@@ -82,7 +81,7 @@ function UsersContent() {
   );
 }
 
-function UsersTable({ users }: { users: AuthUser[] }) {
+function UsersTable({ users }: { users: User[] }) {
   return (
     <Card>
       <CardHeader>
@@ -117,9 +116,7 @@ function UsersTable({ users }: { users: AuthUser[] }) {
                   <TableRow key={user.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <Avatar className="size-8">
-                          <AvatarFallback>{getInitials(displayName)}</AvatarFallback>
-                        </Avatar>
+                        <UserAvatar user={user} className="size-8" />
                         <div className="flex min-w-0 flex-col">
                           <span className="truncate font-medium">{displayName}</span>
                           <span className="truncate text-xs text-muted-foreground">

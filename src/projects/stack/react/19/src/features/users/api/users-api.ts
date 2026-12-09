@@ -1,9 +1,9 @@
-import { baseApi } from '@app/api/base-api';
-import type { AuthUser } from '@shared/api/types';
+import { baseApi } from '@features/auth/api/base-api';
+import type { User } from '@entities/user';
 
 export const usersApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getUsers: builder.query<AuthUser[], void>({
+    getUsers: builder.query<User[], void>({
       query: () => '/users',
       providesTags: ['User'],
     }),

@@ -1,5 +1,5 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
-import AuhtLayout from '@pages/auth/layout';
+import { createBrowserRouter, Navigate, Outlet, type RouteObject } from 'react-router';
+import AuthLayout from '@pages/auth/layout';
 import LoginPage from '@pages/auth/login/page';
 import QuickLoginPage from '@pages/auth/quick-login/page';
 import SignupPage from '@pages/auth/signup/page';
@@ -12,28 +12,20 @@ const routes = [
   {
     element: <MainLayout />,
     children: [
+      { index: true, element: <HomePage /> },
       {
-        path: '/',
-        element: <HomePage />,
+        element: <Outlet />,
+        children: [
+          { path: 'dashboard', element: <DashboardPage /> },
+          { path: 'dashboard/users', element: <UsersPage /> },
+        ],
       },
-
       {
-        element: <AuhtLayout />,
+        element: <AuthLayout />,
         children: [
           { path: 'quick-login', element: <QuickLoginPage /> },
           { path: 'login', element: <LoginPage /> },
           { path: 'signup', element: <SignupPage /> },
-        ],
-      },
-
-      {
-        path: 'dashboard',
-        element: <DashboardPage />,
-        children: [
-          {
-            path: 'users',
-            element: <UsersPage />,
-          },
         ],
       },
     ],

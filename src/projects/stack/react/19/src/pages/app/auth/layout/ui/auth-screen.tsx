@@ -10,8 +10,8 @@ import {
 } from '@workspace/shadcn-ui-radix/components/card';
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
 import { QuickLoginForm } from '@features/auth/quick-login/ui/form';
-import { defaultDemoAccount, demoAccounts } from '@shared/lib/demo-accounts';
-import { ProfilePicker } from './profile-picker';
+import { ProfilePicker } from '@features/auth/quick-login/ui/profile-picker';
+import { defaultDemoAccount, demoAccounts } from '@entities/user';
 
 function findAccount(username: string) {
   return demoAccounts.find((account) => account.username === username) ?? defaultDemoAccount;

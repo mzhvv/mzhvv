@@ -1,5 +1,5 @@
 import { ShieldCheckIcon, UserRoundIcon, type LucideIcon } from 'lucide-react';
-import type { UserRole } from '@shared/api/types';
+import type { UserRole } from './types';
 
 export interface DemoAccount {
   username: string;
