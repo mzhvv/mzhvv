@@ -79,7 +79,7 @@ describe('Auth API (e2e)', () => {
     assert.ok(users.body.every((user) => user.passwordHash === undefined));
   });
 
-  it('forbids a regular user from the admin user list', async () => {
+  it('allows a regular user to read the user list', async () => {
     const login = await api()
       .post('/api/v1/auth/login')
       .send({ login: 'user1', password: user1Password })
@@ -88,7 +88,13 @@ describe('Auth API (e2e)', () => {
     userToken = login.body.accessToken;
     userRefreshToken = login.body.refreshToken;
 
-    await api().get('/api/v1/users').set('Authorization', `Bearer ${userToken}`).expect(403);
+    const users = await api()
+      .get('/api/v1/users')
+      .set('Authorization', `Bearer ${userToken}`)
+      .expect(200);
+
+    assert.ok(Array.isArray(users.body));
+    assert.ok(users.body.length >= 4);
   });
 
   it('rejects a wrong password', async () => {

@@ -3,7 +3,7 @@ import AuthLayout from '@pages/auth/layout';
 import LoginPage from '@pages/auth/login/page';
 import QuickLoginPage from '@pages/auth/quick-login/page';
 import SignupPage from '@pages/auth/signup/page';
-import DashboardPage from '@pages/dashboard/page';
+import DashboardLayout from '@pages/dashboard/layout';
 import UsersPage from '@pages/dashboard/users/page';
 import HomePage from '@pages/home/page';
 import MainLayout from '@pages/layout';
@@ -22,20 +22,20 @@ const routes = [
           { path: 'signup', element: <SignupPage /> },
         ],
       },
-      // это пользовательский user (@features/users)
       {
         path: 'profile',
         element: <ProfilePage />,
       },
-      // dashboard — для всех авторизованных, read-only
+      {
+        path: 'profile/:userId',
+        element: <ProfilePage />,
+      },
       {
         path: 'dashboard',
-        element: <DashboardPage />,
+        element: <DashboardLayout />,
         children: [
-          {
-            path: 'users',
-            element: <UsersPage />,
-          },
+          { index: true, element: <Navigate to="users" replace /> },
+          { path: 'users', element: <UsersPage /> },
         ],
       },
     ],

@@ -98,8 +98,8 @@ async function main() {
   const userToken = userLogin.body.accessToken;
   const userRefresh = userLogin.body.refreshToken;
 
-  const forbidden = await call('/api/v1/users', { token: userToken });
-  check(forbidden.status === 403, 'user1 is forbidden from the admin user list');
+  const userList = await call('/api/v1/users', { token: userToken });
+  check(userList.status === 200, 'user1 can read the user list');
 
   const wrongPassword = await call('/api/v1/auth/login', {
     method: 'POST',

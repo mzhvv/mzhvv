@@ -210,7 +210,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST http://localhost:3001/api/v1/au
   помечаются `@Public()`, роли — `@Roles(Role.ADMIN)`.
 - **Пароли** — bcrypt, cost 12 (`BCRYPT_ROUNDS`), максимум 72 символа (ограничение bcrypt).
 - **Защита от перебора** — 5 попыток логина в минуту с IP (настраивается в
-  `auth.controller.ts`), глобально 100 запросов/мин. Для неизвестного логина всё равно
+  `auth.controller.ts`), глобально 300 запросов/мин. Для неизвестного логина всё равно
   выполняется bcrypt-сравнение с dummy-хешем, чтобы не палить существование аккаунта по времени.
 - **Прочее** — helmet + CSP, CORS по списку `CORS_ORIGINS`, `ValidationPipe` с `whitelist` и
   `forbidNonWhitelisted`, Swagger, request-id и лог одной строкой на запрос.

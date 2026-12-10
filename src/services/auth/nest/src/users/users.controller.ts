@@ -1,15 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
 import {
   ApiBearerAuth,
-  ApiForbiddenResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
-import { Role } from '../generated/prisma/client.js';
-import { Roles } from '../common/decorators/roles.decorator.js';
 import { ErrorResponseDto } from '../common/dto/error-response.dto.js';
 import { UserResponseDto } from './dto/user-response.dto.js';
 import { UsersService } from './users.service.js';
@@ -21,11 +18,10 @@ export class UsersController {
   constructor(private readonly users: UsersService) {}
 
   @Get()
-  @Roles(Role.ADMIN)
   @ApiOperation({
     summary: 'List users',
     description:
-      'Read-only list of seeded accounts sorted by username. Requires the ADMIN role; user creation and deletion are intentionally not exposed.',
+      'Read-only list of seeded accounts sorted by username. Available to any authenticated user; user creation and deletion are intentionally not exposed.',
   })
   @ApiOkResponse({
     type: [UserResponseDto],
@@ -34,10 +30,6 @@ export class UsersController {
   @ApiUnauthorizedResponse({
     type: ErrorResponseDto,
     description: 'Missing, invalid, expired access token, or inactive session',
-  })
-  @ApiForbiddenResponse({
-    type: ErrorResponseDto,
-    description: 'Authenticated user is not an ADMIN',
   })
   async list(): Promise<UserResponseDto[]> {
     const users = await this.users.list();

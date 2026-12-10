@@ -1,5 +1,5 @@
 import { CircleAlertIcon, RefreshCwIcon, UsersIcon } from 'lucide-react';
-import { Navigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Alert, AlertDescription, AlertTitle } from '@workspace/shadcn-ui-radix/components/alert';
 import { Badge } from '@workspace/shadcn-ui-radix/components/badge';
 import { Button } from '@workspace/shadcn-ui-radix/components/button';
@@ -21,35 +21,27 @@ import {
   TableRow,
 } from '@workspace/shadcn-ui-radix/components/table';
 import { useGetUsersQuery } from '@features/users/api';
-import { selectIsAdmin } from '@entities/session';
 import { UserAvatar, type User } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { formatDateTime } from '@shared/lib/format';
-import { useAppSelector } from '@shared/lib/redux/hooks';
 
 export default function UsersPage() {
-  const isAdmin = useAppSelector(selectIsAdmin);
-
-  if (!isAdmin) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
   return <UsersContent />;
 }
 
-function UsersContent() {
+export function UsersContent() {
   const { data, isLoading, isError, error, isFetching, refetch } = useGetUsersQuery();
 
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <Badge variant="secondary" className="w-fit">
-          ADMIN
+          READ-ONLY
         </Badge>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Пользователи</h1>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Все пользователи</h1>
         <p className="text-sm text-muted-foreground">
-          Read-only список из <code className="font-mono text-xs">GET /api/v1/users</code>. Создание
-          и удаление в API намеренно отсутствуют.
+          Read-only список из <code className="font-mono text-xs">GET /api/v1/users</code>. Доступен
+          всем авторизованным; изменять данные может только ADMIN.
         </p>
       </header>
 
@@ -82,6 +74,7 @@ function UsersContent() {
 }
 
 function UsersTable({ users }: { users: User[] }) {
+  const navigate = useNavigate();
   return (
     <Card>
       <CardHeader>
@@ -113,7 +106,11 @@ function UsersTable({ users }: { users: User[] }) {
                 const displayName = user.displayName ?? user.username;
 
                 return (
-                  <TableRow key={user.id}>
+                  <TableRow
+                    key={user.id}
+                    className="cursor-pointer"
+                    onClick={() => navigate(`/profile/${user.id}`)}
+                  >
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <UserAvatar user={user} className="size-8" />
