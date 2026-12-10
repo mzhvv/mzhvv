@@ -42,7 +42,7 @@ import {
   useSidebar,
 } from '@workspace/shadcn-ui-radix/components/sidebar';
 import { AuthDialog } from '@widgets/auth-dialog';
-import { useSignOut } from '@features/logout/model/use-sign-out';
+import { useSignOut } from '@features/auth/logout/model/use-sign-out';
 import { selectCurrentUser } from '@entities/session';
 import { UserAvatar, type User } from '@entities/user';
 import { useAppSelector } from '@shared/lib/redux/hooks';

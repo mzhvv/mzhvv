@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@workspace/shadcn-ui-radix/components/card';
-import { LoginForm } from '@features/login/ui/form';
+import { LoginForm } from '@features/auth/login/ui/form';
 
 export default function LoginPage() {
   return (

@@ -9,8 +9,8 @@ import {
   CardTitle,
 } from '@workspace/shadcn-ui-radix/components/card';
 import { Separator } from '@workspace/shadcn-ui-radix/components/separator';
-import { QuickLoginForm } from '@features/quick-login/ui/form';
-import { ProfilePicker } from '@features/quick-login/ui/profile-picker';
+import { QuickLoginForm } from '@features/auth/quick-login/ui/form';
+import { ProfilePicker } from '@features/auth/quick-login/ui/profile-picker';
 import { defaultDemoAccount, demoAccounts } from '@entities/user';
 
 function findAccount(username: string) {
