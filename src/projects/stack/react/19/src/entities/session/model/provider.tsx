@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAppDispatch } from '@shared/lib/redux';
 import { FullPageLoader } from '@shared/ui/full-page-loader';
-import { fetchSession } from './model/fetch-session';
+import { fetchSession } from './fetch-session';
 
 /**
  * App-level provider only starts session restoration and gates the tree while

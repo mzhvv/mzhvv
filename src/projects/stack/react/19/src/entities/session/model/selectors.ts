@@ -6,8 +6,7 @@ interface StateWithSession {
 }
 
 export const selectSession = (state: StateWithSession): SessionState => state.session;
-export const selectSessionStatus = (state: StateWithSession): SessionStatus =>
-  state.session.status;
+export const selectSessionStatus = (state: StateWithSession): SessionStatus => state.session.status;
 export const selectCurrentUser = (state: StateWithSession): User | null => state.session.user;
 export const selectAccessToken = (state: StateWithSession): string | null =>
   state.session.accessToken;

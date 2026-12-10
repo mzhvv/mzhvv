@@ -17,5 +17,6 @@ export {
   selectSession,
   selectSessionStatus,
 } from './selectors';
+export { SessionProvider } from './provider';
 export { useCurrentUser, useIsAdmin, useIsAuthenticated, useSession } from './hooks';
 export { fetchSession } from './fetch-session';

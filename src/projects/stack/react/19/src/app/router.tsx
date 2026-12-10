@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, type RouteObject } from 'react-router';
 import AuthLayout from '@pages/auth/layout';
 import LoginPage from '@pages/auth/login/page';
 import QuickLoginPage from '@pages/auth/quick-login/page';
@@ -9,36 +9,37 @@ import HomePage from '@pages/home/page';
 import MainLayout from '@pages/layout';
 import ProfilePage from '@pages/profile/page';
 
+const auth = {
+  element: <AuthLayout />,
+  children: [
+    { path: 'quick-login', element: <QuickLoginPage /> },
+    { path: 'login', element: <LoginPage /> },
+    { path: 'signup', element: <SignupPage /> },
+  ],
+} satisfies RouteObject;
+
+const user = {
+  path: 'profile',
+  element: <Outlet />,
+  children: [
+    { index: true, element: <ProfilePage /> },
+    { path: ':userId', element: <ProfilePage /> },
+  ],
+} satisfies RouteObject;
+
+const admin = {
+  path: 'dashboard',
+  element: <DashboardLayout />,
+  children: [
+    { index: true, element: <Navigate to="users" replace /> },
+    { path: 'users', element: <UsersPage /> },
+  ],
+} satisfies RouteObject;
+
 const routes = [
   {
     element: <MainLayout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      {
-        element: <AuthLayout />,
-        children: [
-          { path: 'quick-login', element: <QuickLoginPage /> },
-          { path: 'login', element: <LoginPage /> },
-          { path: 'signup', element: <SignupPage /> },
-        ],
-      },
-      {
-        path: 'profile',
-        element: <ProfilePage />,
-      },
-      {
-        path: 'profile/:userId',
-        element: <ProfilePage />,
-      },
-      {
-        path: 'dashboard',
-        element: <DashboardLayout />,
-        children: [
-          { index: true, element: <Navigate to="users" replace /> },
-          { path: 'users', element: <UsersPage /> },
-        ],
-      },
-    ],
+    children: [{ index: true, element: <HomePage /> }, auth, user, admin],
   },
   {
     path: '*',

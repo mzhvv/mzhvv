@@ -1,11 +1,11 @@
-import { Provider } from 'react-redux';
+import { Provider as ReduxProvider } from 'react-redux';
 import { SessionProvider } from '@entities/session';
 import { store } from './store';
 
 export const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Provider store={store}>
+    <ReduxProvider store={store}>
       <SessionProvider>{children}</SessionProvider>
-    </Provider>
+    </ReduxProvider>
   );
 };

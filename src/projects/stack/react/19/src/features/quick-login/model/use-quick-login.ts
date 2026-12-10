@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
-import { useAppDispatch } from '@shared/lib/redux';
 import { credentialsReceived, useLoginMutation } from '@entities/session';
+import { useAppDispatch } from '@shared/lib/redux';
 import type { LoginFormValues } from './schema';
 
 interface UseQuickLoginOptions {
@@ -8,10 +8,7 @@ interface UseQuickLoginOptions {
   onSuccess?: () => void;
 }
 
-export function useQuickLogin({
-  redirectTo = '/dashboard',
-  onSuccess,
-}: UseQuickLoginOptions = {}) {
+export function useQuickLogin({ redirectTo = '/dashboard', onSuccess }: UseQuickLoginOptions = {}) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [login, state] = useLoginMutation();

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
-import { useAppDispatch } from '@shared/lib/redux';
 import { credentialsReceived, useLoginMutation } from '@entities/session';
+import { useAppDispatch } from '@shared/lib/redux';
 import type { LoginFormValues } from './schema';
 
 interface UseLoginOptions {
