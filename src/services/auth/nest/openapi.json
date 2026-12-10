@@ -63,7 +63,7 @@
     },
     "/api/v1/users": {
       "get": {
-        "description": "Read-only list of seeded accounts sorted by username. Requires the ADMIN role; user creation and deletion are intentionally not exposed.",
+        "description": "Read-only list of accounts sorted by username. Available to any authenticated user; registration is handled by the auth API.",
         "operationId": "UsersController_list_v1",
         "parameters": [
           {
@@ -80,7 +80,7 @@
         ],
         "responses": {
           "200": {
-            "description": "All seeded users, without password hashes",
+            "description": "All users, without password hashes",
             "content": {
               "application/json": {
                 "schema": {
@@ -94,16 +94,6 @@
           },
           "401": {
             "description": "Missing, invalid, expired access token, or inactive session",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated user is not an ADMIN",
             "content": {
               "application/json": {
                 "schema": {
@@ -214,6 +204,91 @@
           }
         },
         "summary": "Sign in",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "description": "Creates a regular user with a unique username and email, then returns an authenticated session.",
+        "operationId": "AuthController_register_v1",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": false,
+            "description": "Optional correlation id (max 128 chars). Echoed in the response and logs.",
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "example": "2df8aeaa-b1c8-4478-808c-8cd76701bc2f"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created user and token pair",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON or validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Username or email is already in use",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Registration rate limit exceeded (5 requests per minute per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Register",
         "tags": [
           "auth"
         ]
@@ -630,6 +705,37 @@
           "tokenType",
           "expiresIn",
           "user"
+        ]
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Unique username (case-insensitive)",
+            "example": "new-user",
+            "minLength": 3,
+            "maxLength": 32
+          },
+          "email": {
+            "type": "string",
+            "description": "Unique email address",
+            "example": "user@example.com",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "description": "Account password (bcrypt is limited to 72 characters)",
+            "format": "password",
+            "minLength": 8,
+            "maxLength": 72
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "password"
         ]
       },
       "RefreshTokenDto": {

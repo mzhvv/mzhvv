@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 
 import type { PublicUser, UserWithPassword } from './user.types.js';
 import { UsersRepository } from './users.repository.js';
@@ -9,6 +9,27 @@ export class UsersService {
 
   findForAuth(login: string): Promise<UserWithPassword | null> {
     return this.users.findByLogin(login);
+  }
+
+  async create(data: {
+    username: string;
+    email: string;
+    passwordHash: string;
+  }): Promise<PublicUser> {
+    try {
+      return await this.users.create(data);
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Username or email is already in use');
+      }
+
+      throw error;
+    }
   }
 
   findById(id: string): Promise<PublicUser | null> {

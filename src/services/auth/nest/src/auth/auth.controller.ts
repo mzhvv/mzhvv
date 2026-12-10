@@ -2,6 +2,8 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
+  ApiConflictResponse,
+  ApiCreatedResponse,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
@@ -19,6 +21,7 @@ import { AuthService } from './auth.service.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
 import { AuthResponseDto } from './dto/auth-response.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
 import { RefreshTokenDto } from './dto/refresh-token.dto.js';
 import type { RequestMetadata } from './types/auth-result.js';
 import type { AuthenticatedUser } from './types/authenticated-user.js';
@@ -55,6 +58,33 @@ export class AuthController {
   })
   async login(@Body() dto: LoginDto, @Req() request: Request): Promise<AuthResponseDto> {
     const result = await this.auth.login(dto, this.getMetadata(request));
+    return AuthResponseDto.from(result);
+  }
+
+  @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Post('register')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Register',
+    description:
+      'Creates a regular user with a unique username and email, then returns an authenticated session.',
+  })
+  @ApiCreatedResponse({ type: AuthResponseDto, description: 'Created user and token pair' })
+  @ApiBadRequestResponse({
+    type: ErrorResponseDto,
+    description: 'Malformed JSON or validation error',
+  })
+  @ApiConflictResponse({
+    type: ErrorResponseDto,
+    description: 'Username or email is already in use',
+  })
+  @ApiTooManyRequestsResponse({
+    type: ErrorResponseDto,
+    description: 'Registration rate limit exceeded (5 requests per minute per IP)',
+  })
+  async register(@Body() dto: RegisterDto, @Req() request: Request): Promise<AuthResponseDto> {
+    const result = await this.auth.register(dto, this.getMetadata(request));
     return AuthResponseDto.from(result);
   }
 

@@ -1,12 +1,19 @@
 import type { User } from '@entities/user';
 import { baseApi } from '@shared/api/base-api';
-import type { AuthResponse, LoginPayload, RefreshPayload } from './types';
+import type { AuthResponse, LoginPayload, RefreshPayload, RegisterPayload } from './types';
 
 export const sessionApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     login: builder.mutation<AuthResponse, LoginPayload>({
       query: (body) => ({
         url: '/auth/login',
+        method: 'POST',
+        body,
+      }),
+    }),
+    register: builder.mutation<AuthResponse, RegisterPayload>({
+      query: (body) => ({
+        url: '/auth/register',
         method: 'POST',
         body,
       }),
@@ -32,5 +39,10 @@ export const sessionApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useLoginMutation, useRefreshMutation, useLazyMeQuery, useLogoutMutation } =
-  sessionApi;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useRefreshMutation,
+  useLazyMeQuery,
+  useLogoutMutation,
+} = sessionApi;

@@ -1,4 +1,4 @@
-export type { AuthResponse, LoginPayload, RefreshPayload } from './api';
+export type { AuthResponse, LoginPayload, RefreshPayload, RegisterPayload } from './api';
 export type { Session, SessionState, SessionStatus } from './model';
 export {
   credentialsReceived,
@@ -26,5 +26,6 @@ export {
   useLazyMeQuery,
   useLoginMutation,
   useLogoutMutation,
+  useRegisterMutation,
   useRefreshMutation,
 } from './api';

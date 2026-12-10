@@ -1,4 +1,3 @@
-import { UserPlusIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { Button } from '@workspace/shadcn-ui-radix/components/button';
 import {
@@ -9,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@workspace/shadcn-ui-radix/components/card';
+import { RegisterForm } from '@features/auth/register/ui/form';
 
 export default function SignupPage() {
   return (
@@ -17,26 +17,17 @@ export default function SignupPage() {
         <CardTitle role="heading" aria-level={2}>
           Регистрация
         </CardTitle>
-        <CardDescription>
-          В этом демо аккаунты создаются сидом, а API создания пользователей отсутствует.
-        </CardDescription>
+        <CardDescription>Создайте аккаунт, указав логин, email и пароль.</CardDescription>
       </CardHeader>
 
-      <CardContent className="flex flex-col items-start gap-3 text-sm text-muted-foreground">
-        <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground [&_svg]:size-5">
-          <UserPlusIcon />
-        </span>
-        <p>
-          Используйте готовые профили: <span className="font-mono text-foreground">user1</span>,{' '}
-          <span className="font-mono text-foreground">user2</span>,{' '}
-          <span className="font-mono text-foreground">user3</span> или{' '}
-          <span className="font-mono text-foreground">admin</span>.
-        </p>
+      <CardContent>
+        <RegisterForm />
       </CardContent>
 
-      <CardFooter className="border-t pt-4">
-        <Button asChild className="w-full">
-          <Link to="/quick-login">Перейти к быстрому входу</Link>
+      <CardFooter className="justify-center border-t pt-4 text-sm">
+        <span className="text-muted-foreground">Уже есть аккаунт? </span>
+        <Button asChild variant="link" className="h-auto px-1">
+          <Link to="/login">Войти</Link>
         </Button>
       </CardFooter>
     </Card>

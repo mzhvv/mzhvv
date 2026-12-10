@@ -22,7 +22,7 @@ enum Role {
   @@schema("auth")
 }
 
-/// Read-only for the API: users are seeded, there are no create/update/delete endpoints.
+/// User profiles are created through auth registration and otherwise read-only for the API.
 model User {
   id           String    @id @default(uuid()) @db.Uuid
   username     String    @unique @db.VarChar(32)

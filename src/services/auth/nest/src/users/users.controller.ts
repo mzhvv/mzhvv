@@ -21,11 +21,11 @@ export class UsersController {
   @ApiOperation({
     summary: 'List users',
     description:
-      'Read-only list of seeded accounts sorted by username. Available to any authenticated user; user creation and deletion are intentionally not exposed.',
+      'Read-only list of accounts sorted by username. Available to any authenticated user; registration is handled by the auth API.',
   })
   @ApiOkResponse({
     type: [UserResponseDto],
-    description: 'All seeded users, without password hashes',
+    description: 'All users, without password hashes',
   })
   @ApiUnauthorizedResponse({
     type: ErrorResponseDto,

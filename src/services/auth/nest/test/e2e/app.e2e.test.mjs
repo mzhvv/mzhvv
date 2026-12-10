@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { Test } from '@nestjs/testing';
@@ -109,6 +110,33 @@ describe('Auth API (e2e)', () => {
       .post('/api/v1/auth/login')
       .send({ login: 'user1', password: 'short', role: 'ADMIN' })
       .expect(400);
+  });
+
+  it('registers a USER account, returns an authenticated session and rejects duplicates', async () => {
+    const unique = randomUUID();
+    const username = `new-${unique.slice(0, 8)}`;
+    const email = `${unique}@example.com`;
+    const registration = await api()
+      .post('/api/v1/auth/register')
+      .send({ username, email, password: 'ValidPass#2026' })
+      .expect(201);
+
+    assert.equal(registration.body.user.username, username);
+    assert.equal(registration.body.user.role, 'USER');
+    assert.equal(registration.body.user.passwordHash, undefined);
+    assert.ok(registration.body.accessToken);
+    assert.ok(registration.body.refreshToken);
+
+    const profile = await api()
+      .get('/api/v1/auth/me')
+      .set('Authorization', `Bearer ${registration.body.accessToken}`)
+      .expect(200);
+    assert.equal(profile.body.email, email);
+
+    await api()
+      .post('/api/v1/auth/register')
+      .send({ username, email: `different-${email}`, password: 'ValidPass#2026' })
+      .expect(409);
   });
 
   it('rotates refresh tokens and revokes the old session immediately', async () => {

@@ -1,4 +1,4 @@
-import { ShieldCheckIcon, UserRoundIcon, type LucideIcon } from 'lucide-react';
+import { UserRoundIcon, type LucideIcon } from 'lucide-react';
 import type { UserRole } from './types';
 
 export interface DemoAccount {
@@ -44,15 +44,6 @@ export const demoAccounts: DemoAccount[] = [
     role: 'USER',
     icon: UserRoundIcon,
     description: 'Стандартный профиль',
-  },
-  {
-    username: 'admin',
-    label: 'Admin',
-    email: 'admin@example.com',
-    password: 'Admin#2026',
-    role: 'ADMIN',
-    icon: ShieldCheckIcon,
-    description: 'Доступ к списку пользователей',
   },
 ];
 

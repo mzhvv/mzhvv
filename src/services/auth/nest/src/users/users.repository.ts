@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
+import { Role } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PUBLIC_USER_SELECT, type PublicUser, type UserWithPassword } from './user.types.js';
 
@@ -22,6 +23,13 @@ export class UsersRepository {
       where: {
         OR: [{ username: normalized }, { email: normalized }],
       },
+    });
+  }
+
+  create(data: { username: string; email: string; passwordHash: string }): Promise<PublicUser> {
+    return this.prisma.user.create({
+      data: { ...data, role: Role.USER },
+      select: PUBLIC_USER_SELECT,
     });
   }
 

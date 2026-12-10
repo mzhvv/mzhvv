@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto';
 
 import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
-import { compare } from 'bcryptjs';
+import { compare, hash } from 'bcryptjs';
 
 import { AppConfig } from '../config/app-config.service.js';
 import type { PublicUser } from '../users/user.types.js';
 import { UsersService } from '../users/users.service.js';
 import type { LoginDto } from './dto/login.dto.js';
+import type { RegisterDto } from './dto/register.dto.js';
 import { SessionRepository } from './repositories/session.repository.js';
 import { TokenService } from './services/token.service.js';
 import type { AuthResult, RequestMetadata } from './types/auth-result.js';
@@ -43,6 +44,20 @@ export class AuthService {
       throw new UnauthorizedException('Invalid username/email or password');
     }
 
+    return this.createSession(this.users.toPublicUser(user), meta);
+  }
+
+  async register(dto: RegisterDto, meta: RequestMetadata): Promise<AuthResult> {
+    const user = await this.users.create({
+      username: dto.username.trim().toLowerCase(),
+      email: dto.email.trim().toLowerCase(),
+      passwordHash: await hash(dto.password, this.config.bcryptRounds),
+    });
+
+    return this.createSession(user, meta);
+  }
+
+  private async createSession(user: PublicUser, meta: RequestMetadata): Promise<AuthResult> {
     const now = new Date();
     const sessionId = randomUUID();
     const pair = await this.tokens.issuePair(user.id, sessionId);
@@ -61,7 +76,7 @@ export class AuthService {
 
     return {
       ...pair,
-      user: { ...this.users.toPublicUser(user), lastLoginAt: now },
+      user: { ...user, lastLoginAt: now },
     };
   }
 

@@ -46,8 +46,9 @@ export function AuthShell({ children }: { children: ReactNode }) {
               Вход в Auth Demo
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Четыре предсозданных аккаунта с разными ролями. Redux Toolkit хранит сессию, RTK Query
-              обновляет токены, react-hook-form и zod проверяют формы.
+              Три профиля для быстрого входа, отдельный вход администратора и регистрация. Redux
+              Toolkit хранит сессию, RTK Query обновляет токены, react-hook-form и zod проверяют
+              формы.
             </p>
           </div>
 

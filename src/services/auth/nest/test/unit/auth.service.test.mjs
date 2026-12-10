@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { before, beforeEach, describe, it } from 'node:test';
 
-import { UnauthorizedException } from '@nestjs/common';
+import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { hash } from 'bcryptjs';
+import { compare, hash } from 'bcryptjs';
 
 import { AuthService } from '../../dist/auth/auth.service.js';
 import { SessionRepository } from '../../dist/auth/repositories/session.repository.js';
@@ -64,6 +64,7 @@ describe('AuthService (unit, mocked repositories)', () => {
   beforeEach(async () => {
     users = {
       findForAuth: fn(async () => null),
+      create: fn(),
       findById: fn(async () => null),
       toPublicUser: (user) => ({
         id: user.id,
@@ -102,7 +103,7 @@ describe('AuthService (unit, mocked repositories)', () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
         AuthService,
-        { provide: AppConfig, useValue: { refreshTtlSeconds: 3600 } },
+        { provide: AppConfig, useValue: { refreshTtlSeconds: 3600, bcryptRounds: 4 } },
         { provide: UsersService, useValue: users },
         { provide: SessionRepository, useValue: sessions },
         { provide: TokenService, useValue: tokens },
@@ -154,6 +155,30 @@ describe('AuthService (unit, mocked repositories)', () => {
     );
   });
 
+  it('registers a regular user with a hashed password and creates a session', async () => {
+    const newUser = {
+      ...publicUser,
+      id: 'new-user',
+      username: 'new-user',
+      email: 'new@example.com',
+      role: 'USER',
+    };
+    users.create = fn(async () => newUser);
+
+    const result = await service.register(
+      { username: ' New-User ', email: 'New@Example.com ', password: PASSWORD },
+      META,
+    );
+
+    assert.equal(users.create.calls[0][0].username, 'new-user');
+    assert.equal(users.create.calls[0][0].email, 'new@example.com');
+    assert.equal(await compare(PASSWORD, users.create.calls[0][0].passwordHash), true);
+    assert.equal(result.user.role, 'USER');
+    assert.equal(result.user.passwordHash, undefined);
+    assert.equal(sessions.createWithLogin.calls.length, 1);
+    assert.equal(tokens.issuePair.calls.length, 1);
+  });
+
   it('revokes the whole family when a rotated refresh token is reused', async () => {
     tokens.verifyRefresh = fn(async () => ({ sub: 'user-1', sid: 'session-1', typ: 'refresh' }));
     sessions.findByIdWithUser = fn(async () => ({
@@ -198,5 +223,26 @@ describe('AuthService (unit, mocked repositories)', () => {
     });
 
     assert.deepEqual(sessions.revokeForUser.calls[0], ['session-1', 'user-1']);
+  });
+});
+
+describe('UsersService (registration conflicts)', () => {
+  it('maps database uniqueness violations to a conflict response', async () => {
+    const duplicateError = new Error('Unique constraint violation');
+    duplicateError.code = 'P2002';
+    const service = new UsersService({
+      create: fn(async () => {
+        throw duplicateError;
+      }),
+    });
+
+    await assert.rejects(
+      service.create({
+        username: 'existing',
+        email: 'existing@example.com',
+        passwordHash: 'hashed',
+      }),
+      ConflictException,
+    );
   });
 });
