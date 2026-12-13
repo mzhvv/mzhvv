@@ -4,10 +4,10 @@ export {
   sessionCleared,
   sessionReducer,
   userLoaded,
-} from './session-slice';
-export type { SessionState, SessionStatus } from './session-slice';
+} from './slice-store/session-slice';
+export type { SessionState, SessionStatus } from './slice-store/session-slice';
 export type { Session } from './types';
-export { sessionPersistenceMiddleware } from './session-persistence';
+export { sessionPersistenceMiddleware } from './slice-store/session-persistence';
 export {
   selectAccessToken,
   selectCurrentUser,
@@ -16,7 +16,7 @@ export {
   selectRefreshToken,
   selectSession,
   selectSessionStatus,
-} from './selectors';
+} from './slice-store/selectors';
 export { SessionProvider } from './provider';
 export { useCurrentUser, useIsAdmin, useIsAuthenticated, useSession } from './hooks';
-export { fetchSession } from './fetch-session';
+export { fetchSession } from './slice-store/fetch-session';

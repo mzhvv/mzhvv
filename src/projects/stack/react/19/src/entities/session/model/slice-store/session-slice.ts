@@ -1,8 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { isUser, type User } from '@entities/user';
 import { readStoredSession } from '@shared/lib/storage';
-import type { AuthResponse } from '../api/types';
-import type { Session } from './types';
+import type { AuthResponse } from '../../api/types';
+import type { Session } from '../types';
 
 export type SessionStatus = 'idle' | 'restoring' | 'authenticated' | 'anonymous';
 

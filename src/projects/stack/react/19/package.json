@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "check": "pnpm lint && pnpm typecheck",
-    "dev:fullstack": "turbo dev --filter=react-19 --filter=auth-nest"
+    "dev:currentstack": "turbo dev --filter=react-19 --filter=auth-nest"
   },
   "engines": {
     "node": ">=22"

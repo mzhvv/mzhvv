@@ -3,13 +3,12 @@ import AuthLayout from '@pages/auth/layout';
 import LoginPage from '@pages/auth/login/page';
 import QuickLoginPage from '@pages/auth/quick-login/page';
 import SignupPage from '@pages/auth/signup/page';
-import DashboardLayout from '@pages/dashboard/layout';
 import UsersPage from '@pages/dashboard/users/page';
 import HomePage from '@pages/home/page';
 import MainLayout from '@pages/layout';
 import ProfilePage from '@pages/profile/page';
 
-const auth = {
+const authRoutes = {
   element: <AuthLayout />,
   children: [
     { path: 'quick-login', element: <QuickLoginPage /> },
@@ -18,7 +17,7 @@ const auth = {
   ],
 } satisfies RouteObject;
 
-const user = {
+const userRoutes = {
   path: 'profile',
   element: <Outlet />,
   children: [
@@ -27,23 +26,32 @@ const user = {
   ],
 } satisfies RouteObject;
 
-const admin = {
+const dashboardRoutes = {
   path: 'dashboard',
-  element: <DashboardLayout />,
+  element: <Outlet />,
   children: [
     { index: true, element: <Navigate to="users" replace /> },
     { path: 'users', element: <UsersPage /> },
   ],
 } satisfies RouteObject;
 
-const routes = [
-  {
-    element: <MainLayout />,
-    children: [{ index: true, element: <HomePage /> }, auth, user, admin],
-  },
+const systemRoutes = [
   {
     path: '*',
     element: <Navigate to="/" replace />,
+  },
+] satisfies RouteObject[];
+
+const routes = [
+  {
+    element: <MainLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      authRoutes,
+      userRoutes,
+      dashboardRoutes,
+      ...systemRoutes,
+    ],
   },
 ] satisfies RouteObject[];
 

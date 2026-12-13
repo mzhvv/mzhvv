@@ -4,7 +4,7 @@ import {
   selectIsAdmin,
   selectIsAuthenticated,
   selectSession,
-} from './selectors';
+} from './slice-store/selectors';
 
 export function useSession() {
   return useAppSelector(selectSession);

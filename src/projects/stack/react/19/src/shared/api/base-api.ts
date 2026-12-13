@@ -11,7 +11,7 @@ import {
   credentialsReceived,
   sessionCleared,
   type SessionState,
-} from '@entities/session/model/session-slice';
+} from '@entities/session/model/slice-store/session-slice';
 import { env } from '@shared/config/env';
 
 interface StateWithSession {
@@ -82,9 +82,7 @@ const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQue
   let result = await rawBaseQuery(args, api, extraOptions);
   const url = typeof args === 'string' ? args : args.url;
   const isAuthHandshake =
-    url.includes('/auth/login') ||
-    url.includes('/auth/register') ||
-    url.includes('/auth/refresh');
+    url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh');
 
   if (result.error?.status === 401 && !isAuthHandshake) {
     const refreshed = await refreshTokens(api, extraOptions);

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import type { User } from '@entities/user';
-import { sessionApi } from '../api/session-api';
+import { sessionApi } from '../../api/session-api';
 import {
   credentialsReceived,
   restoreStarted,
