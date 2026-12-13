@@ -90,7 +90,7 @@ type NavMainProps = {
 export const NavMain = ({ items }: NavMainProps) => {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Authorization</SidebarGroupLabel>
+      <SidebarGroupLabel>Domains</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible

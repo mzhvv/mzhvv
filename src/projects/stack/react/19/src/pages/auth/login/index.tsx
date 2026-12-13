@@ -10,7 +10,7 @@ import {
 } from '@workspace/shadcn-ui-radix/components/card';
 import { LoginForm } from '@features/auth/login/ui/form';
 
-export default function LoginPage() {
+export const LoginPage = () => {
   return (
     <Card>
       <CardHeader>
@@ -34,4 +34,4 @@ export default function LoginPage() {
       </CardFooter>
     </Card>
   );
-}
+};

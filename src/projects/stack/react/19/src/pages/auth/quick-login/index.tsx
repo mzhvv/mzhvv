@@ -17,11 +17,7 @@ function findAccount(username: string) {
   return demoAccounts.find((account) => account.username === username) ?? defaultDemoAccount;
 }
 
-/**
- * Quick login: profile cards + form in one card. AuthLayout owns the page
- * shell, so this component only renders the card itself.
- */
-export function AuthScreen() {
+export function QuickLoginPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const requested = searchParams.get('profile');
