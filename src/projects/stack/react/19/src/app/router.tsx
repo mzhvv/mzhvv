@@ -7,6 +7,7 @@ import UsersPage from '@pages/dashboard/users/page';
 import HomePage from '@pages/home/page';
 import MainLayout from '@pages/layout';
 import ProfilePage from '@pages/profile/page';
+import { NotFound } from '@/pages/system';
 
 const authRoutes = {
   element: <AuthLayout />,
@@ -38,7 +39,7 @@ const dashboardRoutes = {
 const systemRoutes = [
   {
     path: '*',
-    element: <Navigate to="/" replace />,
+    element: <NotFound />,
   },
 ] satisfies RouteObject[];
 
