@@ -87,10 +87,78 @@ type NavMainProps = {
   }[];
 };
 
+export const DynamicNavMain = ({ items }: NavMainProps) => {
+  return (
+    <SidebarGroup className="gap-0 p-2">
+      <Collapsible defaultOpen className="group/nav rounded-xl border bg-background">
+        <SidebarGroupLabel asChild className="p-0">
+          <CollapsibleTrigger className="flex w-full items-center justify-between rounded-t-xl bg-transparent p-2 text-left">
+            <span>Dynamic navigation</span>
+
+            <SidebarMenuAction
+              asChild
+              className="static flex size-6 items-center justify-center rounded-md [&>svg]:transition-transform group-data-[state=open]/nav:[&>svg]:rotate-90"
+            >
+              <span>
+                <ChevronRightIcon className="size-4" />
+              </span>
+            </SidebarMenuAction>
+          </CollapsibleTrigger>
+        </SidebarGroupLabel>
+
+        <CollapsibleContent>
+          <SidebarMenu className="rounded-b-xl p-2 pt-0">
+            {items.map((item) => (
+              <Collapsible
+                key={item.title}
+                asChild
+                defaultOpen={item.isActive}
+                className="group/collapsible"
+              >
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip={item.title}>
+                    <Link to={item.url}>
+                      {item.icon}
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+
+                  {item.items ? (
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuAction className="data-[state=open]:rotate-90">
+                        <ChevronRightIcon />
+                        <span className="sr-only">Toggle</span>
+                      </SidebarMenuAction>
+                    </CollapsibleTrigger>
+                  ) : null}
+
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      {item.items?.map((subItem) => (
+                        <SidebarMenuSubItem key={subItem.title}>
+                          <SidebarMenuSubButton asChild>
+                            <Link to={subItem.url}>
+                              <span>{subItem.title}</span>
+                            </Link>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
+                </SidebarMenuItem>
+              </Collapsible>
+            ))}
+          </SidebarMenu>
+        </CollapsibleContent>
+      </Collapsible>
+    </SidebarGroup>
+  );
+};
+
 export const NavMain = ({ items }: NavMainProps) => {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Domains</SidebarGroupLabel>
+      <SidebarGroupLabel>Mavigation</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -253,6 +321,7 @@ export function MainSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) 
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
+          <DynamicNavMain items={data.navMain} />
           <NavMain items={data.navMain} />
         </SidebarContent>
         <SidebarFooter>

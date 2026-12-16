@@ -1,10 +1,9 @@
 import { createBrowserRouter, Navigate, Outlet, type RouteObject } from 'react-router';
-import UsersPage from '@pages/dashboard/users/page';
-import HomePage from '@pages/home/page';
-import MainLayout from '@pages/layout';
-import ProfilePage from '@pages/profile/page';
+import { DashboardLayout, UsersPage } from '@/pages/admin';
 import { AuthLayout, LoginPage, QuickLoginPage, SignupPage } from '@/pages/auth';
+import { HomePage, MainLayout } from '@/pages/main';
 import { NotFound } from '@/pages/system';
+import { ProfilePage } from '@/pages/user';
 
 const auth = {
   element: <AuthLayout />,
@@ -17,7 +16,7 @@ const auth = {
 
 const admin = {
   path: 'dashboard',
-  element: <Outlet />,
+  element: <DashboardLayout />,
   children: [
     { index: true, element: <Navigate to="users" replace /> },
     { path: 'users', element: <UsersPage /> },

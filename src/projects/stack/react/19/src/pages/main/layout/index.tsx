@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router';
 import { SidebarInset, SidebarProvider } from '@workspace/shadcn-ui-radix/components/sidebar';
 import { TooltipProvider } from '@workspace/shadcn-ui-radix/components/tooltip';
-import { MainSidebar } from '@pages/layout/ui/sidebar';
+import { MainSidebar } from '@/pages/main/layout/ui/sidebar';
 
-export default function MainLayout() {
+export const MainLayout = () => {
   return (
     <TooltipProvider>
       <SidebarProvider>
@@ -14,4 +14,4 @@ export default function MainLayout() {
       </SidebarProvider>
     </TooltipProvider>
   );
-}
+};

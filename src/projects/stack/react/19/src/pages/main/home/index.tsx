@@ -1,4 +1,4 @@
-export default function HomePage() {
+export const HomePage = () => {
   return (
     <main className="font-mono text-xs">
       <header className="p-2">
@@ -9,7 +9,7 @@ export default function HomePage() {
       <div className="p-2">coming soon...</div>
     </main>
   );
-}
+};
 
 // import { ArrowRightIcon, KeyRoundIcon, ShieldCheckIcon, UsersIcon } from 'lucide-react';
 // import { Link } from 'react-router';

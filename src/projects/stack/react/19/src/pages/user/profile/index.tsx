@@ -21,7 +21,7 @@ import { formatDateTime, formatTime } from '@shared/lib/format';
 import { decodeToken, getTokenExpiry } from '@shared/lib/jwt';
 import { useAppSelector } from '@shared/lib/redux/hooks';
 
-export default function ProfilePage() {
+export const ProfilePage = () => {
   const { userId } = useParams<{ userId?: string }>();
   const currentUser = useCurrentUser();
   const accessToken = useAppSelector(selectAccessToken);
@@ -195,4 +195,4 @@ export default function ProfilePage() {
       </div>
     </div>
   );
-}
+};

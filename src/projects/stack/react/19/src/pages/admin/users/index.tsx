@@ -25,11 +25,11 @@ import { UserAvatar, type User } from '@entities/user';
 import { getApiErrorMessage } from '@shared/api/errors';
 import { formatDateTime } from '@shared/lib/format';
 
-export default function UsersPage() {
+export const UsersPage = () => {
   return <UsersContent />;
-}
+};
 
-export function UsersContent() {
+function UsersContent() {
   const { data, isLoading, isError, error, isFetching, refetch } = useGetUsersQuery();
 
   return (
